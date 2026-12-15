@@ -176,6 +176,8 @@
 <div id="player" class="player hidden"></div>
 <div id="modal" class="modal-wrap hidden"><div class="modal" id="modal-box"></div></div>
 <div id="toast" class="toast"></div>
+<audio id="sfx-el" playsinline preload="auto"></audio>
+<audio id="voice-el" playsinline preload="auto"></audio>
 
 <script>
 'use strict';
@@ -275,97 +277,105 @@ function makeBeepSamples(freq = 760, sr = 22050) {
   return out;
 }
 
-const SFX = {};
-let audioUnlocked = false;
-function initSFX() {
-  if (SFX.bell1) return;
+const SFX_URLS = {};
+let sfxEl = null, voiceEl = null, audioUnlocked = false;
+let voiceQueue = [], voicePendingTimer = null;
+
+function initAudioEls() {
+  if (!sfxEl) sfxEl = $('#sfx-el');
+  if (!voiceEl) {
+    voiceEl = $('#voice-el');
+    voiceEl.addEventListener('ended', () => {
+      if (voiceQueue.length) playVoiceKeyNow(voiceQueue.shift());
+    });
+  }
+  if (!SFX_URLS.bell1) {
+    try {
+      SFX_URLS.bell1 = encodeWav(makeBellSamples(1));
+      SFX_URLS.bell3 = encodeWav(makeBellSamples(3));
+      SFX_URLS.clap = encodeWav(makeClapperSamples());
+      SFX_URLS.beep = encodeWav(makeBeepSamples(720));
+      SFX_URLS.beepHi = encodeWav(makeBeepSamples(980));
+      SFX_URLS.silent = encodeWav(new Float32Array(220));
+    } catch (e) {}
+  }
+}
+
+function playVoiceKeyNow(key) {
+  if (!cfg.voice || !key) return;
+  initAudioEls();
   try {
-    SFX.bell1 = new Audio(encodeWav(makeBellSamples(1)));
-    SFX.bell3 = new Audio(encodeWav(makeBellSamples(3)));
-    SFX.clap = new Audio(encodeWav(makeClapperSamples()));
-    SFX.beep = new Audio(encodeWav(makeBeepSamples(720)));
-    SFX.beepHi = new Audio(encodeWav(makeBeepSamples(980)));
-    Object.values(SFX).forEach(a => { a.preload = 'auto'; a.setAttribute('playsinline', ''); });
+    voiceEl.pause();
+    voiceEl.src = `audio/${key}.mp3`;
+    voiceEl.volume = 1.0;
+    voiceEl.muted = false;
+    const p = voiceEl.play();
+    if (p && p.catch) p.catch(() => {});
   } catch (e) {}
 }
 
-let cachedVoices = [];
-function loadVoices() { try { cachedVoices = speechSynthesis.getVoices() || []; } catch (e) { cachedVoices = []; } }
-loadVoices();
-if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
-
-function pickCoachVoice() {
-  if (!cachedVoices.length) loadVoices();
-  return cachedVoices.find(v => v.lang && v.lang.toLowerCase() === 'en-us' && !v.name.toLowerCase().includes('compact'))
-    || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us'))
-    || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
-    || null;
+// Plays one or more real male-voice MP3 clips in sequence through the single iOS-unlocked <audio> element
+function playVoice(keys, delayMs = 0) {
+  if (!cfg.voice) return;
+  const arr = (Array.isArray(keys) ? keys : [keys]).filter(Boolean);
+  if (!arr.length) return;
+  clearTimeout(voicePendingTimer);
+  voiceQueue = arr.slice(1);
+  if (delayMs > 0) {
+    voicePendingTimer = setTimeout(() => playVoiceKeyNow(arr[0]), delayMs);
+  } else {
+    playVoiceKeyNow(arr[0]);
+  }
 }
 
-// MUST be called directly inside a user tap/click to unlock iOS Safari audio & speech!
-function unlockAllAudio(speakHello = false) {
-  initSFX();
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-  if (!audioUnlocked) {
-    audioUnlocked = true;
-    Object.values(SFX).forEach(a => {
-      try {
-        a.muted = true;
-        const p = a.play();
-        if (p && p.then) p.then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; });
-        else { a.pause(); a.currentTime = 0; a.muted = false; }
-      } catch (e) { a.muted = false; }
-    });
-  }
-  if ('speechSynthesis' in window && cfg.voice) {
-    try {
-      if (speechSynthesis.paused) speechSynthesis.resume();
-      const u = new SpeechSynthesisUtterance(speakHello ? 'Coach ready! Hands up!' : ' ');
-      const v = pickCoachVoice(); if (v) u.voice = v;
-      u.lang = 'en-US'; u.volume = speakHello ? 1.0 : 0.01; u.rate = 1.05;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
+function stopVoice() {
+  clearTimeout(voicePendingTimer);
+  voiceQueue = [];
+  try { if (voiceEl) { voiceEl.pause(); voiceEl.currentTime = 0; } } catch (e) {}
 }
 
 function playSfx(name) {
   if (!cfg.bell) return;
-  initSFX();
-  const a = SFX[name];
-  if (!a) return;
+  initAudioEls();
+  const url = SFX_URLS[name];
+  if (!url || !sfxEl) return;
   try {
-    a.muted = false; a.volume = 1.0; a.currentTime = 0;
-    const p = a.play();
+    sfxEl.pause();
+    sfxEl.src = url;
+    sfxEl.muted = false;
+    sfxEl.volume = 1.0;
+    const p = sfxEl.play();
     if (p && p.catch) p.catch(() => {});
   } catch (e) {}
 }
+
+// MUST be called synchronously inside a user tap/click so iOS Safari unlocks BOTH <audio> channels!
+function unlockAllAudio(initialVoiceClip = null) {
+  initAudioEls();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!audioUnlocked) {
+    audioUnlocked = true;
+    try {
+      sfxEl.src = SFX_URLS.silent;
+      sfxEl.muted = false;
+      const p1 = sfxEl.play();
+      if (p1 && p1.catch) p1.catch(() => {});
+    } catch (e) {}
+  }
+  if (initialVoiceClip) {
+    playVoice(initialVoiceClip, 0);
+  } else if (voiceEl && !voiceEl.src) {
+    try {
+      voiceEl.src = SFX_URLS.silent;
+      const p2 = voiceEl.play();
+      if (p2 && p2.catch) p2.catch(() => {});
+    } catch (e) {}
+  }
+}
+
 const ringBell = (hits = 1) => playSfx(hits > 1 ? 'bell3' : 'bell1');
 const clapper = () => playSfx('clap');
 const beep = (hi = false) => playSfx(hi ? 'beepHi' : 'beep');
-
-// iOS-safe speech synthesis (avoids the WebKit cancel+speak same-tick silence bug)
-let speakTimer = null;
-function speak(text, interrupt = true) {
-  if (!cfg.voice || !('speechSynthesis' in window)) return;
-  clearTimeout(speakTimer);
-  const run = () => {
-    try {
-      if (speechSynthesis.paused) speechSynthesis.resume();
-      const u = new SpeechSynthesisUtterance(text);
-      const v = pickCoachVoice(); if (v) u.voice = v;
-      u.lang = 'en-US'; u.rate = 1.04; u.pitch = 0.96; u.volume = 1.0;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  };
-  try {
-    if (interrupt && (speechSynthesis.speaking || speechSynthesis.pending)) {
-      speechSynthesis.cancel();
-      speakTimer = setTimeout(run, 90);
-    } else {
-      run();
-    }
-  } catch (e) {}
-}
 
 let wakeLock = null;
 async function keepAwake() {
@@ -510,58 +520,45 @@ function punchesList() {
 
 const COMBO_POOLS = {
   jab: [
-    { show: '1', say: 'Jab! Snap it back!', sub: 'Fast straight jab, hands right back to chin' },
-    { show: '1 - 1', say: 'Double jab!', sub: 'Step in on the second jab' },
-    { show: '1 - 2', say: 'One, two!', sub: 'Jab, cross — full hip rotation' },
-    { show: '1 - 1 - 2', say: 'Double jab, cross!', sub: 'Step in, step in, fire the cross' },
-    { show: '1 - 2 - STEP OUT', say: 'One, two, step out!', sub: 'Land clean and exit out of range' },
-    { show: '1 - 2 - PIVOT', say: 'One, two, pivot off the line!', sub: 'Create an angle after the cross' },
-    { show: '1b - 1', say: 'Jab to the body, jab to the head!', sub: 'Change levels fast' },
-    { show: '1 - 2 - 1', say: 'One, two, jab out!', sub: 'Exit behind your jab' }
+    { show: '1', clip: 'c_1', sub: 'Fast straight jab, hands right back to chin' },
+    { show: '1 - 2', clip: 'c_12', sub: 'Jab, cross — full hip rotation' },
+    { show: '1 - 1 - 2', clip: 'c_112', sub: 'Double jab, fire the cross' },
+    { show: '1 - 2 - PIVOT', clip: 'c_12_pivot', sub: 'Land clean and pivot off the line' }
   ],
   power: [
-    { show: '1 - 2 - 3', say: 'One, two, three!', sub: 'Jab, cross, lead hook' },
-    { show: '1 - 2 - 3b - 3', say: 'One, two, body hook, head hook!', sub: 'Rip the liver, come upstairs' },
-    { show: '2 - 3 - 2', say: 'Cross, hook, cross!', sub: 'Heavy power sequence' },
-    { show: '1 - 6 - 3 - 2', say: 'Jab, rear uppercut, hook, cross!', sub: 'Split the guard up the middle' },
-    { show: '1 - 2 - 5b - 2', say: 'One, two, lead uppercut to body, cross!', sub: 'Dig downstairs, finish upstairs' },
-    { show: '3b - 3 - 2', say: 'Body hook, head hook, cross!', sub: 'Double up the lead hook' },
-    { show: '1 - 2 - 3 - 4', say: 'One, two, three, four!', sub: 'Four crisp power shots' },
-    { show: 'FLURRY 1-2s!', say: 'Non-stop ones and twos! Fast hands!', sub: 'High-speed straight punches!' }
+    { show: '1 - 2 - 3', clip: 'c_123', sub: 'Jab, cross, lead hook' },
+    { show: '1 - 2 - 3b - 3', clip: 'c_123b3', sub: 'Rip the body hook, come upstairs' },
+    { show: '2 - 3 - 2', clip: 'c_232', sub: 'Heavy cross, hook, cross' },
+    { show: '1 - 6 - 3 - 2', clip: 'c_1632', sub: 'Jab, uppercut, hook, cross' },
+    { show: 'BODY HOOKS!', clip: 'c_body', sub: 'Drop your knees and dig into the body' }
   ],
   defense: [
-    { show: 'SLIP - 2 - 3', say: 'Slip! Counter two, three!', sub: 'Slip outside the jab, fire cross-hook' },
-    { show: 'ROLL - 3 - 2', say: 'Roll under! Hook, cross!', sub: 'Roll under the hook, counter heavy' },
-    { show: '1 - 2 - SLIP - 2', say: 'One, two, slip, cross!', sub: 'Punch, move your head, counter!' },
-    { show: 'PULL - 2', say: 'Pull back! Fire the cross!', sub: 'Lean just out of range and snipe' },
-    { show: 'CHECK HOOK - PIVOT', say: 'Check hook and pivot!', sub: 'Turn them as they rush in' },
-    { show: '1 - ROLL - 5 - 2', say: 'Jab, roll under, uppercut, cross!', sub: 'Defense into offense' },
-    { show: 'HIGH GUARD - 3 - 2', say: 'Block tight! Counter hook, cross!', sub: 'Catch the shot, fire right back' },
-    { show: 'SLIP - SLIP - 3 - 2', say: 'Slip, slip, hook, cross!', sub: 'Stay off the center line' }
+    { show: 'SLIP - 2 - 3', clip: 'c_slip23', sub: 'Slip outside the jab, counter cross-hook' },
+    { show: 'ROLL - 3 - 2', clip: 'c_roll32', sub: 'Roll under the hook, fire hook-cross' },
+    { show: '1 - 2 - SLIP - 2', clip: 'c_12slip2', sub: 'Punch, slip off the line, counter cross' },
+    { show: '1 - 2 - PIVOT', clip: 'c_12_pivot', sub: 'Create an angle after every combo' }
   ],
   hiit: [
-    { show: 'ALL OUT 1-2s!', say: 'Fast straight punches! Go, go, go!', sub: 'Maximum speed, full extension!' },
-    { show: 'UPPERCUT FLURRY!', say: 'Shoeshine uppercuts! Fast!', sub: 'Rapid-fire 5s and 6s!' },
-    { show: '1 - 2 - 3 - 2', say: 'One, two, three, two! Explosive!', sub: 'Hard and snappy!' },
-    { show: 'SPRAWL + 1-2!', say: 'Sprawl! Up! One, two!', sub: 'Drop hips fast, pop up punching!' },
-    { show: 'BODY HOOKS!', say: 'Rip hooks to the body! Dig in!', sub: 'Left-right body shots!' },
-    { show: '1 - 1 - 2 - ROLL - 2', say: 'Double jab, cross, roll, cross!', sub: 'Keep moving your feet!' }
+    { show: 'FAST 1 - 2s!', clip: 'c_flurry', sub: 'Non-stop straight punches! Go, go, go!' },
+    { show: '1 - 2 - 3', clip: 'c_123', sub: 'Explosive three-punch burst!' },
+    { show: 'BODY HOOKS!', clip: 'c_body', sub: 'Hard left-right hooks to the body!' },
+    { show: '1 - 1 - 2', clip: 'c_112', sub: 'Snap fast and keep feet moving!' }
   ],
   fight: [
-    { show: '1 - 2 - 3 - ROLL', say: 'One, two, three, roll out!', sub: 'Never finish stationary' },
-    { show: '1 - 1 - 2 - SLIP', say: 'Double jab, cross, slip!', sub: 'Control range and move head' },
-    { show: '1 - 2b - 3', say: 'Jab, cross to the body, lead hook!', sub: 'Mix high and low' },
-    { show: 'SLIP - 5 - 2 - 3', say: 'Slip! Uppercut, cross, hook!', sub: 'Counter combination' },
-    { show: '1 - 6 - 3 - PIVOT', say: 'Jab, rear uppercut, hook, pivot!', sub: 'Angle out after landing' },
-    { show: '2 - 3 - ROLL - 2', say: 'Cross, hook, roll under, cross!', sub: 'Championship rhythm' },
-    { show: '1 - 2 - 1 - 2', say: 'Four straight punches! Cut the ring!', sub: 'Walk them down behind straight shots' },
-    { show: 'FEINT - 2 - 3', say: 'Feint high! Cross, hook!', sub: 'Freeze them, then explode' }
+    { show: '1 - 2 - 3', clip: 'c_123', sub: 'Crisp jab, cross, lead hook' },
+    { show: '1 - 1 - 2', clip: 'c_112', sub: 'Double jab, power cross' },
+    { show: '1 - 2 - 3b - 3', clip: 'c_123b3', sub: 'Mix high and low' },
+    { show: 'SLIP - 2 - 3', clip: 'c_slip23', sub: 'Make them miss, make them pay' },
+    { show: 'ROLL - 3 - 2', clip: 'c_roll32', sub: 'Roll under and counter heavy' },
+    { show: '1 - 2 - SLIP - 2', clip: 'c_12slip2', sub: 'Never leave your head on the line' },
+    { show: '1 - 6 - 3 - 2', clip: 'c_1632', sub: 'Split the guard up the middle' },
+    { show: '1 - 2 - PIVOT', clip: 'c_12_pivot', sub: 'Angle out after landing' }
   ],
   flow: [
-    { show: 'RELAXED 1 - 2', say: 'Smooth one, two. Breathe on every punch.', sub: 'Focus on balance and breathing' },
-    { show: 'STEP - JAB - PIVOT', say: 'Step, jab, pivot smoothly.', sub: 'Light on the balls of your feet' },
-    { show: 'SLIP - ROLL - BREATHE', say: 'Slip, roll, keep your guard high.', sub: 'Loose shoulders, chin down' },
-    { show: '1 - 2 - 3 (50%)', say: 'Clean one, two, three at fifty percent power.', sub: 'Perfect technique over speed' }
+    { show: 'SMOOTH 1 - 2', clip: 'c_12', sub: 'Relaxed one, two — breathe on every punch' },
+    { show: '1 - 2 - PIVOT', clip: 'c_12_pivot', sub: 'Light on the balls of your feet' },
+    { show: 'ROLL - 3 - 2', clip: 'c_roll32', sub: 'Loose shoulders, chin down' },
+    { show: '1 - 2 - 3 (50%)', clip: 'c_123', sub: 'Clean technique over power' }
   ]
 };
 
@@ -707,7 +704,11 @@ function openDemoModal(block) {
     </div>`;
   $('#modal').classList.remove('hidden');
   $('#m-close').onclick = () => $('#modal').classList.add('hidden');
-  $('#m-hear').onclick = () => { unlockAllAudio(false); ringBell(1); setTimeout(() => speak(`${block.title}. ${block.cue}`, true), 300); };
+  $('#m-hear').onclick = () => {
+    const clip = drillClipFor(block);
+    unlockAllAudio(clip);
+    ringBell(1);
+  };
 }
 $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) $('#modal').classList.add('hidden'); });
 
@@ -797,9 +798,9 @@ function renderPlan() {
 $('#view-plan').addEventListener('click', e => {
   const d = e.target.closest('[data-day]'); if (d) { selectedDay = +d.dataset.day; return renderPlan(); }
   if (e.target.closest('#btn-test-sound')) {
-    unlockAllAudio(true);
+    unlockAllAudio('ready');
     ringBell(1);
-    toast('Sound unlocked! Turn up media volume if quiet.');
+    toast('Bell + Male Coach Voice playing!');
     return;
   }
   if (e.target.closest('#btn-ics')) return downloadICS();
@@ -858,9 +859,9 @@ $('#view-timer').addEventListener('change', e => {
   saveCfg(); toast('Saved');
 });
 $('#view-timer').addEventListener('click', e => {
-  if (e.target.closest('#tst-bell')) { unlockAllAudio(false); ringBell(3); }
-  if (e.target.closest('#tst-clap')) { unlockAllAudio(false); clapper(); }
-  if (e.target.closest('#tst-voice')) { unlockAllAudio(false); speak('Hands up! Chin down! One, two, slip, three!', true); }
+  if (e.target.closest('#tst-bell')) { unlockAllAudio(null); ringBell(3); }
+  if (e.target.closest('#tst-clap')) { unlockAllAudio(null); clapper(); }
+  if (e.target.closest('#tst-voice')) { unlockAllAudio('ready'); }
   if (e.target.closest('#start-free')) startFreestyle();
 });
 
@@ -901,9 +902,17 @@ function renderGuide() {
 }
 $('#view-guide').addEventListener('click', e => {
   const h = e.target.closest('[data-hear]');
-  if (h) { unlockAllAudio(false); speak(h.dataset.hear, true); }
+  if (h) {
+    const map = { '1': 'c_1', '2': 'c_12', '3': 'c_123', '4': 'c_232', '5': 'c_1632', '6': 'c_1632', 'b': 'c_body', 'D': 'c_slip23' };
+    const num = h.querySelector('.p-num')?.textContent?.trim();
+    unlockAllAudio(map[num] || 'ready');
+  }
   const vh = e.target.closest('[data-vhear]');
-  if (vh) { const v = VIDEO_DRILLS[+vh.dataset.vhear]; unlockAllAudio(false); speak(`${v.title}. ${v.desc}`, true); }
+  if (vh) {
+    const v = VIDEO_DRILLS[+vh.dataset.vhear];
+    const dmap = { jab: 'drill_jab', onetwo: 'c_12', hook: 'c_123', bodyshot: 'drill_body', uppercut: 'drill_upper', defense: 'drill_def', jumprope: 'warmup', stretch: 'cooldown' };
+    unlockAllAudio(dmap[v.demo] || 'ready');
+  }
 });
 
 /* ================= View 4: Coach Settings ================= */
@@ -952,13 +961,27 @@ $('#view-settings').addEventListener('click', e => {
 });
 
 /* ================= HANDS-FREE WORKOUT ENGINE ================= */
+function drillClipFor(b) {
+  if (b.kind === 'warm') return 'warmup';
+  if (b.kind === 'cond') return 'cond';
+  if (b.kind === 'cool') return 'cooldown';
+  if (b.kind === 'rest') return 'rest';
+  if (b.demo === 'bodyshot') return 'drill_body';
+  if (b.demo === 'uppercut') return 'drill_upper';
+  const map = { jab: 'drill_jab', power: 'drill_power', defense: 'drill_def', hiit: 'drill_hiit', flow: 'drill_flow', fight: 'drill_power' };
+  return map[b.pool] || 'drill_power';
+}
+
 function buildStepsFromBlocks(blocks) {
   const steps = [];
+  let boxRound = 0;
   steps.push({ kind: 'prep', demo: 'jumprope', title: 'Put Your Gloves On!', dur: cfg.glovesPrep, cue: `Get in your ${cfg.stance} stance. Hands up, chin down!`, nextTitle: blocks[0].title });
   blocks.forEach((b, idx) => {
     const nextB = blocks[idx + 1];
+    if (b.kind === 'box') boxRound++;
     steps.push({
       kind: b.kind, demo: b.demo, title: b.title, dur: b.dur, pool: b.pool || null, cue: b.cue,
+      roundNum: b.kind === 'box' ? boxRound : 0, drillClip: drillClipFor(b),
       nextTitle: b.rest ? 'Rest & Breathe' : (nextB ? nextB.title : 'Finish')
     });
     if (b.rest && nextB) {
@@ -1007,8 +1030,8 @@ function startVoiceCommands() {
 function stopVoiceCommands() { try { vr && vr.stop(); } catch (e) {} vr = null; }
 
 function launchPlayer({ title, dayIdx, rounds, steps }) {
-  // CRITICAL: unlock both WAV <audio> and speechSynthesis synchronously inside the Start tap!
-  unlockAllAudio(false);
+  // CRITICAL: unlock BOTH sfxEl and voiceEl synchronously inside the Start tap by playing gloves_on.mp3 right away!
+  unlockAllAudio('gloves_on');
   keepAwake();
   const totalDur = steps.reduce((a, s) => a + s.dur, 0);
   const cum = []; let acc = 0; steps.forEach(s => { cum.push(acc); acc += s.dur; });
@@ -1023,25 +1046,32 @@ function launchPlayer({ title, dayIdx, rounds, steps }) {
   startVoiceCommands();
 }
 
-function enterStep(fromGesture = false) {
+function enterStep(alreadySpokePrep = false) {
   if (!P) return;
   if (P.i >= P.steps.length) return finishPlayer();
   const st = P.steps[P.i];
   P.elapsed = 0; P.warned10 = false; P.warnedHalf = false; P.lastBeep = 0; P.curCombo = null;
-  P.nextCallAt = st.pool ? 3.5 : 99999;
+  P.nextCallAt = st.pool ? 7.5 : 99999;
 
   if (st.kind === 'prep') {
     beep(true);
-    speak(`Put your gloves on! You have ${st.dur} seconds. First up: ${st.nextTitle}.`, !fromGesture);
+    if (!alreadySpokePrep) playVoice('gloves_on', 150);
   } else if (st.kind === 'box') {
     ringBell(1);
-    setTimeout(() => { if (P && !P.finished) speak(`${st.title}! ${st.cue}`, true); }, 380);
+    const rClip = st.roundNum >= 1 && st.roundNum <= 6 ? `round_${st.roundNum}` : 'round_go';
+    playVoice([rClip, st.drillClip], 420);
   } else if (st.kind === 'rest') {
     ringBell(3);
-    setTimeout(() => { if (P && !P.finished) speak(`Time! Rest for ${st.dur} seconds. Shake out your arms. Next up: ${st.nextTitle}.`, true); }, 700);
-  } else {
+    playVoice('rest', 750);
+  } else if (st.kind === 'warm') {
     beep(true);
-    speak(`${st.title}! ${st.cue}`, true);
+    playVoice('warmup', 180);
+  } else if (st.kind === 'cond') {
+    ringBell(1);
+    playVoice('cond', 400);
+  } else if (st.kind === 'cool') {
+    ringBell(3);
+    playVoice('cooldown', 750);
   }
   renderPlayer();
 }
@@ -1054,7 +1084,7 @@ function triggerCombo(st) {
     pick = pool[(pool.indexOf(pick) + 1) % pool.length];
   }
   P.curCombo = pick;
-  speak(pick.say, true);
+  playVoice(pick.clip, 0);
   const cb = $('#pl-combo-big'), cs = $('#pl-combo-sub'), dm = $('#pl-demo');
   if (cb) cb.textContent = pick.show;
   if (cs) cs.textContent = pick.sub;
@@ -1113,12 +1143,12 @@ function updatePlayerTick() {
   }
   if (st.kind === 'box' && st.dur >= 120 && !P.warnedHalf && P.elapsed >= st.dur / 2) {
     P.warnedHalf = true;
-    speak('Halfway through the round! Keep your guard up!', false);
+    playVoice('halfway', 0);
   }
   if (st.kind === 'box' && st.dur >= 30 && !P.warned10 && remain <= 10 && remain > 8) {
     P.warned10 = true;
     clapper();
-    setTimeout(() => { if (P && !P.finished) speak('Ten seconds! Empty the tank!', true); }, 450);
+    playVoice('ten_sec', 480);
     renderPlayer();
   }
   const ceilR = Math.ceil(remain);
@@ -1133,12 +1163,11 @@ function updatePlayerTick() {
 }
 setInterval(updatePlayerTick, 100);
 
-function pausePlayer() { if (!P) return; P.running = false; renderPlayer(); }
-function resumePlayer() { if (!P) return; unlockAllAudio(false); P.running = true; P.lastTick = performance.now(); keepAwake(); renderPlayer(); }
-function goStep(idx) { if (!P) return; P.i = Math.max(0, idx); enterStep(); }
+function pausePlayer() { if (!P) return; P.running = false; stopVoice(); renderPlayer(); }
+function resumePlayer() { if (!P) return; unlockAllAudio(null); P.running = true; P.lastTick = performance.now(); keepAwake(); renderPlayer(); }
+function goStep(idx) { if (!P) return; P.i = Math.max(0, idx); enterStep(false); }
 function closePlayer() {
-  P = null; releaseAwake(); stopVoiceCommands();
-  try { speechSynthesis.cancel(); } catch (e) {}
+  P = null; releaseAwake(); stopVoiceCommands(); stopVoice();
   $('#player').classList.add('hidden'); $('#player').innerHTML = '';
   document.body.classList.remove('noscroll');
   renderPlan();
@@ -1147,7 +1176,7 @@ function closePlayer() {
 function finishPlayer() {
   P.finished = true; P.running = false; releaseAwake(); stopVoiceCommands();
   ringBell(3);
-  setTimeout(() => speak('Workout complete! Great job champ! Take your gloves off and hydrate.', true), 750);
+  playVoice('done', 750);
   const mins = Math.max(1, Math.round(P.activeSec / 60));
   logs.push({ id: Date.now(), date: todayKey(), dayIdx: P.dayIdx, title: P.title, rounds: P.rounds, mins });
   saveLogs();
@@ -1172,8 +1201,8 @@ $('#player').addEventListener('click', e => {
   const a = e.target.closest('[data-pact]'); if (!a || !P) return;
   const act = a.dataset.pact;
   if (act === 'toggle') P.running ? pausePlayer() : resumePlayer();
-  else if (act === 'next') { unlockAllAudio(false); goStep(P.i + 1); }
-  else if (act === 'belltest') { unlockAllAudio(false); ringBell(1); speak('Sound is on!', true); }
+  else if (act === 'next') { unlockAllAudio(null); goStep(P.i + 1); }
+  else if (act === 'belltest') { unlockAllAudio('ready'); ringBell(1); }
   else if (act === 'stop') { if (confirm('End this boxing session now?')) closePlayer(); }
   else if (act === 'close') closePlayer();
 });
