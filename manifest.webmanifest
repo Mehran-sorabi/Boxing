@@ -1,0 +1,16 @@
+{
+  "name": "Solo Boxing Coach — Hands-Free",
+  "short_name": "Boxing Coach",
+  "description": "Hands-free solo boxing training app with voice combo callouts, realistic boxing bell, 7-day plan, and afternoon cooler-weather schedule.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090b",
+  "theme_color": "#dc2626",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
