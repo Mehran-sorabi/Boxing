@@ -15,7 +15,7 @@
 <style>
   :root{
     --bg:#09090b; --card:#18181b; --card2:#27272a; --ink:#fafafa; --muted:#a1a1aa; --line:#3f3f46;
-    --red:#dc2626; --red2:#ef4444; --gold:#facc15; --green:#10b981; --blue:#38bdf8; --purple:#a855f7;
+    --red:#dc2626; --red2:#ef4444; --gold:#facc15; --green:#10b981; --blue:#38bdf8;
     --radius:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -29,7 +29,7 @@
 
   .topbar{position:sticky;top:0;z-index:10;background:rgba(9,9,11,.94);backdrop-filter:blur(10px);border-bottom:1px solid #27272a;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
   .top-in{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .brand{font-weight:900;font-size:1.1em;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+  .brand{font-weight:900;font-size:1.08em;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
   .stance-pill{border:1px solid var(--line);background:var(--card);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:.78em;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 
   main{max-width:680px;margin:0 auto;padding:14px 14px 108px}
@@ -46,13 +46,11 @@
   .muted{color:var(--muted)}
   .small{font-size:.84em}
 
-  /* Afternoon Cooler-Weather Banner */
   .cool-card{background:linear-gradient(135deg,#0c4a6e,#1e1b4b);border:1px solid #38bdf855;border-radius:var(--radius);padding:15px;margin-bottom:14px}
   .cool-card.ready{background:linear-gradient(135deg,#7f1d1d,#9a3412);border-color:#facc15aa}
   .cool-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  .cool-cd{font-size:1.35em;font-weight:900;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .cool-cd{font-size:1.3em;font-weight:900;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums}
 
-  /* Today's Fight Card */
   .hero-day{background:linear-gradient(145deg,#18181b,#2a0d0f);border:2px solid var(--red);border-radius:20px;padding:18px;margin-bottom:14px}
   .day-tag{display:inline-block;background:var(--red);color:#fff;font-size:.72em;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 11px;margin-bottom:8px}
   .hero-day h1{font-size:1.35em;line-height:1.25}
@@ -61,15 +59,14 @@
   .pill.gold{color:var(--gold);border-color:rgba(250,204,21,.35)}
   .pill.green{color:var(--green);border-color:rgba(16,185,129,.35)}
 
-  .btn{border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:14px;padding:11px 16px;font-weight:800;font-size:.94em;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn{border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:14px;padding:11px 16px;font-weight:800;font-size:.94em;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
   .btn:active{transform:scale(.98)}
   .btn.red{background:var(--red);border-color:var(--red);color:#fff}
   .btn.gold{background:var(--gold);border-color:var(--gold);color:#09090b}
   .btn.green{background:var(--green);border-color:var(--green);color:#052e16}
-  .btn.big{width:100%;padding:15px 18px;font-size:1.08em;letter-spacing:.02em}
+  .btn.big{width:100%;padding:15px 18px;font-size:1.06em;letter-spacing:.02em}
   .btn.sm{padding:7px 11px;font-size:.82em;border-radius:10px}
 
-  /* 7-Day Strip & Plan */
   .week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
   .d-btn{border:1px solid #27272a;background:var(--card);border-radius:12px;padding:8px 2px;text-align:center;font-size:.75em;font-weight:700;color:var(--muted)}
   .d-btn b{display:block;font-size:1.05em;color:#fff;margin-top:2px}
@@ -77,20 +74,33 @@
   .d-btn.done{border-color:var(--green)}
   .d-btn.done::after{content:"✓";display:block;color:var(--green);font-size:.95em;margin-top:1px}
 
-  .block-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #27272a}
+  .block-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #27272a;cursor:pointer}
   .block-row:last-child{border-bottom:0}
-  .b-dot{width:10px;height:10px;border-radius:50%;flex:none}
-  .b-dot.warm{background:var(--blue)}
-  .b-dot.box{background:var(--red2)}
-  .b-dot.cond{background:var(--gold)}
-  .b-dot.cool{background:var(--green)}
+  .b-thumb{width:76px;flex:none;border-radius:10px;overflow:hidden;border:1px solid #3f3f46}
 
   .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
   .st{background:var(--card);border:1px solid #27272a;border-radius:14px;padding:12px 8px;text-align:center}
   .st b{display:block;font-size:1.35em;color:var(--gold)}
   .st small{font-size:.76em;color:var(--muted)}
 
-  /* Freestyle Timer & Settings Controls */
+  /* Animated Boxer SVG Demos */
+  .bdemo{width:100%;height:auto;display:block;border-radius:12px;background:#111318}
+  .bdemo .ringbg{fill:#111318}
+  .bdemo .rope{stroke:#27272a;stroke-width:2}
+  .bdemo .mat{stroke:#3f3f46;stroke-width:3}
+  .bdemo .body{stroke:#e4e4e7;stroke-width:7;stroke-linecap:round;fill:none}
+  .bdemo .head{fill:#e4e4e7}
+  .bdemo .glove{fill:#ef4444;stroke:#991b1b;stroke-width:1.5}
+  .bdemo .glove2{fill:#facc15;stroke:#a16207;stroke-width:1.5}
+  .bdemo .trail{stroke:#facc15;stroke-width:3;stroke-dasharray:5 4;fill:none;stroke-linecap:round}
+  .bdemo .bag{fill:#27272a;stroke:#52525b;stroke-width:2}
+  .bdemo .impact{fill:#facc15;opacity:0}
+
+  .vid-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+  @media(min-width:520px){.vid-grid{grid-template-columns:1fr 1fr}}
+  .vid-card{background:var(--card2);border:1px solid #3f3f46;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .vid-info{padding:11px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+
   .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #27272a}
   .set-row:last-child{border-bottom:0}
   .set-row small{display:block;color:var(--muted);font-size:.8em}
@@ -102,7 +112,6 @@
   .switch input:checked + span{background:var(--red)}
   .switch input:checked + span::before{transform:translateX(22px)}
 
-  /* Punch Guide */
   .punch-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
   .p-card{background:var(--card2);border:1px solid #3f3f46;border-radius:14px;padding:12px;text-align:left}
   .p-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;font-size:1.1em;margin-bottom:6px}
@@ -110,7 +119,7 @@
   .p-card small{display:block;color:var(--muted);font-size:.8em;margin-top:2px}
 
   /* FULLSCREEN HANDS-FREE FIGHT PLAYER */
-  .player{position:fixed;inset:0;z-index:30;background:#09090b;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+  .player{position:fixed;inset:0;z-index:30;background:#09090b;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}
   .player.st-prep{background:linear-gradient(180deg,#0c4a6e 0%,#09090b 65%)}
   .player.st-work{background:linear-gradient(180deg,#7f1d1d 0%,#09090b 65%)}
   .player.st-rest{background:linear-gradient(180deg,#064e3b 0%,#09090b 65%)}
@@ -121,21 +130,23 @@
   .pl-top{display:flex;align-items:center;gap:10px}
   .pl-bar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
   .pl-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s}
-  .pl-center{text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 0}
-  .pl-badge{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:900;font-size:.86em;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.16)}
-  .pl-title{font-size:clamp(22px,6vw,32px);font-weight:900;margin-top:10px;line-height:1.2}
-  .pl-clock{font-size:clamp(68px,22vw,118px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0;letter-spacing:-2px}
-  .combo-stage{width:100%;min-height:118px;background:rgba(0,0,0,.42);border:2px solid rgba(250,204,21,.5);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:8px 0}
-  .combo-big{font-size:clamp(28px,8.5vw,48px);font-weight:900;color:var(--gold);letter-spacing:.03em;line-height:1.15}
-  .combo-sub{font-size:1em;color:#e4e4e7;margin-top:6px;font-weight:600}
-  .pl-next{font-size:.9em;color:var(--muted);margin-top:8px}
+  .pl-center{text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 0}
+  .pl-badge{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:900;font-size:.8em;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.16)}
+  .pl-title{font-size:clamp(20px,5.5vw,28px);font-weight:900;margin-top:6px;line-height:1.2}
+  .pl-demo{width:min(76vw,270px);margin:8px auto 2px;border-radius:14px;overflow:hidden;border:2px solid rgba(250,204,21,.45)}
+  .pl-clock{font-size:clamp(54px,18vw,92px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;margin:4px 0;letter-spacing:-2px}
+  .combo-stage{width:100%;min-height:92px;background:rgba(0,0,0,.45);border:2px solid rgba(250,204,21,.5);border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:4px 0}
+  .combo-big{font-size:clamp(24px,7.5vw,40px);font-weight:900;color:var(--gold);letter-spacing:.03em;line-height:1.15}
+  .combo-sub{font-size:.94em;color:#e4e4e7;margin-top:4px;font-weight:600}
+  .pl-next{font-size:.85em;color:var(--muted);margin-top:6px}
 
-  /* GIANT GLOVE-FRIENDLY CONTROLS (tap with knuckle if ever needed) */
-  .glove-ctls{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin-top:12px}
-  .g-btn{border:0;height:78px;border-radius:18px;font-weight:900;font-size:1.05em;background:rgba(255,255,255,.12);color:#fff}
-  .g-btn.main{background:var(--gold);color:#09090b;font-size:1.25em}
+  .glove-ctls{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin-top:10px}
+  .g-btn{border:0;height:74px;border-radius:18px;font-weight:900;font-size:1.02em;background:rgba(255,255,255,.12);color:#fff}
+  .g-btn.main{background:var(--gold);color:#09090b;font-size:1.2em}
   .g-btn.stop{background:rgba(220,38,38,.28);color:#fca5a5}
 
+  .modal-wrap{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal{background:#18181b;border:1px solid #3f3f46;color:#fff;width:100%;max-width:480px;border-radius:20px;padding:18px}
   .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fafafa;color:#09090b;font-weight:700;padding:10px 16px;border-radius:12px;font-size:.88em;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:90vw}
   .toast.show{opacity:1}
 </style>
@@ -158,11 +169,12 @@
 <nav class="tabbar" id="tabbar">
   <button data-view="plan" class="active"><span>🥊</span>7-Day Plan</button>
   <button data-view="timer"><span>⏱️</span>Pro Timer</button>
-  <button data-view="guide"><span>📖</span>Combos</button>
+  <button data-view="guide"><span>🎬</span>Videos</button>
   <button data-view="settings"><span>⚙️</span>Coach</button>
 </nav>
 
 <div id="player" class="player hidden"></div>
+<div id="modal" class="modal-wrap hidden"><div class="modal" id="modal-box"></div></div>
 <div id="toast" class="toast"></div>
 
 <script>
@@ -176,96 +188,185 @@ const store = {
 const pad = n => String(n).padStart(2, '0');
 const fmtClock = sec => { sec = Math.max(0, Math.ceil(sec)); return `${Math.floor(sec / 60)}:${pad(sec % 60)}`; };
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const todayDow = () => (new Date().getDay() + 6) % 7; // 0=Mon .. 6=Sun
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2500); }
+const todayDow = () => (new Date().getDay() + 6) % 7;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
 
 /* ================= Settings & State ================= */
 let cfg = Object.assign({
-  stance: 'orthodox',        // orthodox | southpaw
-  afternoonTime: '17:30',    // cooler afternoon default 5:30 PM
-  glovesPrep: 20,            // seconds to put gloves on after pressing Start
-  calloutPace: 4.5,          // seconds between voice combo callouts
+  stance: 'orthodox',
+  afternoonTime: '17:30',
+  glovesPrep: 20,
+  calloutPace: 4.5,
   voice: true,
   bell: true,
   wake: true,
-  voiceCmd: false,           // optional "pause/next" voice control
+  voiceCmd: false,
   freeRounds: 6,
   freeWork: 180,
   freeRest: 60,
   freeStyle: 'fight'
 }, store.get('cfg', {}));
 
-let logs = store.get('logs', []); // [{ id, date, dayIdx, title, rounds, mins }]
+let logs = store.get('logs', []);
 let selectedDay = todayDow();
-let P = null; // active hands-free workout player
+let P = null;
 const saveCfg = () => store.set('cfg', cfg);
 const saveLogs = () => store.set('logs', logs);
 
-/* ================= Realistic Boxing Audio & Voice Coach ================= */
-let actx = null;
-function unlockAudio() {
+/* ================= iOS-Proof WAV Audio Engine + Voice Coach ================= */
+// Generates real RIFF/WAVE audio played via HTML5 <audio> elements so sound works
+// reliably on iPhone Safari/PWA even when the iPhone side Silent Switch is ON!
+function encodeWav(samples, sampleRate = 22050) {
+  const buf = new ArrayBuffer(44 + samples.length * 2);
+  const v = new DataView(buf);
+  const wr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  wr(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); wr(8, 'WAVE');
+  wr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wr(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+
+function makeBellSamples(hits = 1, sr = 22050) {
+  const dur = hits === 1 ? 1.45 : 1.95;
+  const out = new Float32Array(Math.floor(sr * dur));
+  const partials = [[740, 0.55, 2.3], [1488, 0.35, 3.0], [2235, 0.22, 3.8], [3120, 0.14, 4.6], [4210, 0.08, 6.0]];
+  for (let h = 0; h < hits; h++) {
+    const start = Math.floor(h * 0.24 * sr);
+    for (let i = start; i < out.length; i++) {
+      const t = (i - start) / sr;
+      let val = 0;
+      for (const [f, a, dec] of partials) val += a * Math.sin(2 * Math.PI * f * t) * Math.exp(-dec * t);
+      if (t < 0.015) val += (Math.random() * 2 - 1) * 0.4 * (1 - t / 0.015); // metallic strike
+      out[i] += val * 0.72;
+    }
+  }
+  return out;
+}
+
+function makeClapperSamples(sr = 22050) {
+  const out = new Float32Array(Math.floor(sr * 0.55));
+  for (let c = 0; c < 3; c++) {
+    const start = Math.floor(c * 0.14 * sr);
+    const len = Math.floor(0.065 * sr);
+    for (let j = 0; j < len && start + j < out.length; j++) {
+      const t = j / sr;
+      const env = Math.exp(-55 * t);
+      const tone = Math.sin(2 * Math.PI * (900 - 450 * t / 0.065) * t);
+      const noise = (Math.random() * 2 - 1) * 0.7;
+      out[start + j] += (tone * 0.6 + noise * 0.6) * env * 0.9;
+    }
+  }
+  return out;
+}
+
+function makeBeepSamples(freq = 760, sr = 22050) {
+  const out = new Float32Array(Math.floor(sr * 0.14));
+  for (let i = 0; i < out.length; i++) {
+    const t = i / sr;
+    const env = Math.min(1, t / 0.008) * Math.exp(-16 * t);
+    out[i] = Math.sin(2 * Math.PI * freq * t) * env * 0.75;
+  }
+  return out;
+}
+
+const SFX = {};
+let audioUnlocked = false;
+function initSFX() {
+  if (SFX.bell1) return;
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
+    SFX.bell1 = new Audio(encodeWav(makeBellSamples(1)));
+    SFX.bell3 = new Audio(encodeWav(makeBellSamples(3)));
+    SFX.clap = new Audio(encodeWav(makeClapperSamples()));
+    SFX.beep = new Audio(encodeWav(makeBeepSamples(720)));
+    SFX.beepHi = new Audio(encodeWav(makeBeepSamples(980)));
+    Object.values(SFX).forEach(a => { a.preload = 'auto'; a.setAttribute('playsinline', ''); });
   } catch (e) {}
 }
 
-// Realistic metallic boxing ring bell
-function ringBell(hits = 1) {
-  if (!cfg.bell || !actx) return;
-  for (let h = 0; h < hits; h++) {
-    const t0 = actx.currentTime + h * 0.24;
-    const freqs = [740, 1485, 2230, 3110];
-    freqs.forEach((f, idx) => {
-      try {
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = idx % 2 === 0 ? 'sine' : 'triangle';
-        o.frequency.value = f;
-        const amp = 0.24 / (idx + 1);
-        g.gain.setValueAtTime(amp, t0);
-        g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.35);
-        o.connect(g); g.connect(actx.destination);
-        o.start(t0); o.stop(t0 + 1.4);
-      } catch (e) {}
-    });
-  }
+let cachedVoices = [];
+function loadVoices() { try { cachedVoices = speechSynthesis.getVoices() || []; } catch (e) { cachedVoices = []; } }
+loadVoices();
+if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+
+function pickCoachVoice() {
+  if (!cachedVoices.length) loadVoices();
+  return cachedVoices.find(v => v.lang && v.lang.toLowerCase() === 'en-us' && !v.name.toLowerCase().includes('compact'))
+    || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us'))
+    || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+    || null;
 }
 
-// Authentic 10-second wooden clapper (3 crisp clacks)
-function clapper() {
-  if (!cfg.bell || !actx) return;
-  for (let i = 0; i < 3; i++) {
-    const t0 = actx.currentTime + i * 0.13;
+// MUST be called directly inside a user tap/click to unlock iOS Safari audio & speech!
+function unlockAllAudio(speakHello = false) {
+  initSFX();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!audioUnlocked) {
+    audioUnlocked = true;
+    Object.values(SFX).forEach(a => {
+      try {
+        a.muted = true;
+        const p = a.play();
+        if (p && p.then) p.then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; });
+        else { a.pause(); a.currentTime = 0; a.muted = false; }
+      } catch (e) { a.muted = false; }
+    });
+  }
+  if ('speechSynthesis' in window && cfg.voice) {
     try {
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.type = 'square'; o.frequency.setValueAtTime(1150, t0); o.frequency.exponentialRampToValueAtTime(260, t0 + 0.045);
-      g.gain.setValueAtTime(0.22, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.055);
-      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.06);
+      if (speechSynthesis.paused) speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(speakHello ? 'Coach ready! Hands up!' : ' ');
+      const v = pickCoachVoice(); if (v) u.voice = v;
+      u.lang = 'en-US'; u.volume = speakHello ? 1.0 : 0.01; u.rate = 1.05;
+      speechSynthesis.speak(u);
     } catch (e) {}
   }
 }
 
-function beep(freq = 660, dur = 0.09) {
-  if (!cfg.bell || !actx) return;
+function playSfx(name) {
+  if (!cfg.bell) return;
+  initSFX();
+  const a = SFX[name];
+  if (!a) return;
   try {
-    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
-    o.type = 'sine'; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+    a.muted = false; a.volume = 1.0; a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => {});
   } catch (e) {}
 }
+const ringBell = (hits = 1) => playSfx(hits > 1 ? 'bell3' : 'bell1');
+const clapper = () => playSfx('clap');
+const beep = (hi = false) => playSfx(hi ? 'beepHi' : 'beep');
 
+// iOS-safe speech synthesis (avoids the WebKit cancel+speak same-tick silence bug)
+let speakTimer = null;
 function speak(text, interrupt = true) {
   if (!cfg.voice || !('speechSynthesis' in window)) return;
+  clearTimeout(speakTimer);
+  const run = () => {
+    try {
+      if (speechSynthesis.paused) speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickCoachVoice(); if (v) u.voice = v;
+      u.lang = 'en-US'; u.rate = 1.04; u.pitch = 0.96; u.volume = 1.0;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  };
   try {
-    if (interrupt) speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 1.06; u.pitch = 0.96; u.volume = 1.0;
-    speechSynthesis.speak(u);
+    if (interrupt && (speechSynthesis.speaking || speechSynthesis.pending)) {
+      speechSynthesis.cancel();
+      speakTimer = setTimeout(run, 90);
+    } else {
+      run();
+    }
   } catch (e) {}
 }
 
-// Keep screen awake while gloves are on
 let wakeLock = null;
 async function keepAwake() {
   if (!cfg.wake || wakeLock) return;
@@ -273,6 +374,121 @@ async function keepAwake() {
 }
 function releaseAwake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && P && P.running) keepAwake(); });
+
+/* ================= Looping Animated Boxer Video Demos (Offline SVG) ================= */
+const ringWrap = inner => `<svg class="bdemo" viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="ringbg" x="0" y="0" width="240" height="150" rx="10"/>
+  <line class="rope" x1="0" y1="36" x2="240" y2="36"/><line class="rope" x1="0" y1="72" x2="240" y2="72"/>
+  <line class="mat" x1="0" y1="138" x2="240" y2="138"/>${inner}</svg>`;
+
+function boxerPose({ A, B, segs, g1 = 'G1', g2 = 'G2', dur = 1.3, kt = '0;0.42;1', extra = '' }) {
+  B = Object.assign({}, A, B);
+  const an = (attr, a, b) => a === b ? '' : `<animate attributeName="${attr}" values="${a};${b};${a}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/>`;
+  let s = extra;
+  segs.forEach(([p1, p2]) => {
+    const [x1, y1] = A[p1], [x2, y2] = A[p2], [bx1, by1] = B[p1], [bx2, by2] = B[p2];
+    s += `<line class="body" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${an('x1', x1, bx1)}${an('y1', y1, by1)}${an('x2', x2, bx2)}${an('y2', y2, by2)}</line>`;
+  });
+  const [hx, hy] = A.HD, [bhx, bhy] = B.HD;
+  s += `<circle class="head" cx="${hx}" cy="${hy}" r="11">${an('cx', hx, bhx)}${an('cy', hy, bhy)}</circle>`;
+  [[g1, 'glove'], [g2, 'glove2']].forEach(([gk, cls]) => {
+    if (!A[gk]) return;
+    const [gx, gy] = A[gk], [bgx, bgy] = B[gk];
+    s += `<circle class="${cls}" cx="${gx}" cy="${gy}" r="8.5">${an('cx', gx, bgx)}${an('cy', gy, bgy)}</circle>`;
+  });
+  return ringWrap(s);
+}
+
+const BAG = `<rect class="bag" x="186" y="10" width="32" height="98" rx="12"/><line stroke="#71717a" stroke-width="3" x1="202" y1="0" x2="202" y2="10"/>`;
+const BASE_SEGS = [['LF', 'LK'], ['LK', 'H'], ['RF', 'RK'], ['RK', 'H'], ['H', 'S'], ['S', 'LE'], ['LE', 'G1'], ['S', 'RE'], ['RE', 'G2']];
+
+const BOX_DEMOS = {
+  jumprope: () => boxerPose({
+    dur: 0.65,
+    extra: `<path class="trail" d="M74,132 Q120,12 166,132"><animate attributeName="d" values="M74,132 Q120,8 166,132;M74,132 Q120,148 166,132;M74,132 Q120,8 166,132" dur="0.65s" repeatCount="indefinite"/></path>`,
+    A: { LF: [108, 136], LK: [110, 110], RF: [132, 136], RK: [130, 110], H: [120, 88], S: [120, 52], HD: [120, 36], LE: [98, 70], G1: [82, 82], RE: [142, 70], G2: [158, 82] },
+    B: { LF: [108, 124], LK: [110, 98], RF: [132, 124], RK: [130, 98], H: [120, 76], S: [120, 40], HD: [120, 24], LE: [98, 58], G1: [82, 70], RE: [142, 58], G2: [158, 70] },
+    segs: BASE_SEGS
+  }),
+  jab: () => boxerPose({
+    dur: 0.9,
+    extra: BAG + `<circle class="impact" cx="184" cy="48" r="13"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.42;1" dur="0.9s" repeatCount="indefinite"/></circle>`,
+    A: { LF: [128, 136], LK: [122, 110], RF: [84, 136], RK: [94, 110], H: [106, 86], S: [110, 50], HD: [115, 34], LE: [128, 66], G1: [140, 48], RE: [98, 66], G2: [122, 46] },
+    B: { LF: [134, 136], S: [118, 49], HD: [120, 34], LE: [148, 49], G1: [182, 48] },
+    segs: BASE_SEGS
+  }),
+  onetwo: () => boxerPose({
+    dur: 1.2, kt: '0;0.5;1',
+    extra: BAG + `<line class="trail" x1="128" y1="48" x2="182" y2="48"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" repeatCount="indefinite"/></line>`,
+    A: { LF: [128, 136], LK: [122, 110], RF: [84, 136], RK: [94, 110], H: [106, 86], S: [110, 50], HD: [115, 34], LE: [144, 50], G1: [178, 48], RE: [96, 66], G2: [118, 48] },
+    B: { RF: [90, 132], RK: [106, 112], H: [114, 86], S: [122, 50], HD: [122, 35], LE: [112, 66], G1: [126, 46], RE: [150, 50], G2: [184, 48] },
+    segs: BASE_SEGS
+  }),
+  hook: () => boxerPose({
+    dur: 1.1,
+    extra: BAG + `<path class="trail" d="M134,54 Q166,30 184,52"/>`,
+    A: { LF: [132, 136], LK: [126, 110], RF: [88, 136], RK: [96, 110], H: [110, 86], S: [114, 50], HD: [118, 34], LE: [122, 66], G1: [134, 50], RE: [102, 66], G2: [122, 46] },
+    B: { LF: [132, 132], H: [114, 86], S: [120, 50], HD: [120, 35], LE: [154, 48], G1: [182, 52], RE: [104, 66], G2: [124, 44] },
+    segs: BASE_SEGS
+  }),
+  bodyshot: () => boxerPose({
+    dur: 1.15,
+    extra: BAG + `<circle class="impact" cx="184" cy="84" r="14"><animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.42;1" dur="1.15s" repeatCount="indefinite"/></circle>`,
+    A: { LF: [132, 136], LK: [126, 110], RF: [88, 136], RK: [96, 110], H: [110, 86], S: [114, 50], HD: [118, 34], LE: [128, 66], G1: [138, 50], RE: [102, 66], G2: [124, 46] },
+    B: { LK: [138, 114], RK: [100, 118], H: [114, 98], S: [122, 66], HD: [126, 50], LE: [152, 82], G1: [182, 84], RE: [108, 78], G2: [130, 58] },
+    segs: BASE_SEGS
+  }),
+  uppercut: () => boxerPose({
+    dur: 1.1,
+    extra: BAG + `<path class="trail" d="M150,86 Q174,78 182,48"/>`,
+    A: { LF: [132, 136], LK: [132, 116], RF: [88, 136], RK: [96, 116], H: [110, 96], S: [116, 62], HD: [120, 46], LE: [130, 82], G1: [148, 84], RE: [104, 76], G2: [126, 56] },
+    B: { LK: [124, 108], RK: [98, 108], H: [112, 84], S: [118, 48], HD: [120, 32], LE: [156, 66], G1: [182, 48], RE: [104, 64], G2: [126, 44] },
+    segs: BASE_SEGS
+  }),
+  defense: () => boxerPose({
+    dur: 1.4, kt: '0;0.5;1',
+    extra: `<line stroke="#ef4444" stroke-width="5" stroke-linecap="round" x1="230" y1="42" x2="115" y2="42"><animate attributeName="x2" values="210;105;210" dur="1.4s" repeatCount="indefinite"/></line><path class="trail" d="M104,36 Q118,74 134,36"/>`,
+    A: { LF: [132, 136], LK: [126, 110], RF: [88, 136], RK: [96, 110], H: [110, 86], S: [114, 50], HD: [116, 34], LE: [128, 66], G1: [136, 46], RE: [102, 66], G2: [122, 44] },
+    B: { LK: [136, 118], RK: [96, 120], H: [114, 104], S: [126, 74], HD: [132, 60], LE: [140, 84], G1: [146, 66], RE: [112, 84], G2: [132, 66] },
+    segs: BASE_SEGS
+  }),
+  cond: () => boxerPose({
+    dur: 1.3,
+    A: { LF: [104, 136], LK: [106, 108], RF: [136, 136], RK: [134, 108], H: [120, 86], S: [120, 50], HD: [120, 34], LE: [100, 68], G1: [106, 46], RE: [140, 68], G2: [134, 46] },
+    B: { LK: [94, 116], RK: [146, 116], H: [120, 108], S: [120, 74], HD: [120, 58], LE: [98, 90], G1: [108, 70], RE: [142, 90], G2: [132, 70] },
+    segs: BASE_SEGS
+  }),
+  stretch: () => boxerPose({
+    dur: 2.6,
+    A: { LF: [104, 136], LK: [108, 108], RF: [136, 136], RK: [132, 108], H: [120, 86], S: [120, 50], HD: [120, 34], LE: [96, 56], G1: [82, 40], RE: [144, 56], G2: [158, 40] },
+    B: { S: [120, 48], HD: [120, 32], LE: [104, 30], G1: [114, 14], RE: [136, 30], G2: [126, 14] },
+    segs: BASE_SEGS
+  })
+};
+
+function demoForBlock(b, comboShow = '') {
+  const c = (comboShow || '').toUpperCase();
+  if (c.includes('SLIP') || c.includes('ROLL') || c.includes('PULL') || c.includes('GUARD')) return BOX_DEMOS.defense();
+  if (c.includes('5') || c.includes('6') || c.includes('UPPERCUT')) return BOX_DEMOS.uppercut();
+  if (c.includes('B') || c.includes('BODY')) return BOX_DEMOS.bodyshot();
+  if (c.includes('3') || c.includes('4') || c.includes('HOOK')) return BOX_DEMOS.hook();
+  if (c.includes('2')) return BOX_DEMOS.onetwo();
+  if (c.includes('1') || c.includes('JAB')) return BOX_DEMOS.jab();
+  if (b.demo && BOX_DEMOS[b.demo]) return BOX_DEMOS[b.demo]();
+  const map = { prep: 'jumprope', warm: 'jumprope', rest: 'stretch', cond: 'cond', cool: 'stretch', box: 'onetwo' };
+  return (BOX_DEMOS[map[b.kind] || 'onetwo'])();
+}
+
+const VIDEO_DRILLS = [
+  { demo: 'jab', title: '1. Snapping Jab & Footwork', dur: '2 min drill', desc: 'Step in behind the jab, rotate fist on impact, snap back to your cheek.', yt: 'boxing jab technique solo drill short' },
+  { demo: 'onetwo', title: '2. Power 1-2 (Jab-Cross)', dur: '3 min drill', desc: 'Pivot your rear heel, turn hips through, keep lead hand glued to your chin.', yt: 'boxing 1 2 combo proper form tutorial' },
+  { demo: 'hook', title: '3. Lead Hook & Pivot Angle', dur: '3 min drill', desc: 'Keep elbow parallel to the floor, rotate lead foot like squashing a bug.', yt: 'how to throw a lead hook boxing technique' },
+  { demo: 'bodyshot', title: '4. Liver Hook & Body-Head Mix', dur: '3 min drill', desc: 'Drop your level with your knees, dig into the ribs, then come upstairs.', yt: 'boxing body shot liver hook combo drill' },
+  { demo: 'uppercut', title: '5. Inside Uppercuts (5 & 6)', dur: '2 min drill', desc: 'Short compact dip and drive through the guard without dropping your chin.', yt: 'boxing uppercut technique heavy bag shadow' },
+  { demo: 'defense', title: '6. Slip, Roll & Pull Counter', dur: '3 min drill', desc: 'Move your head off the center line before and after every combination.', yt: 'boxing slip roll defense head movement drill' },
+  { demo: 'jumprope', title: '7. Boxer Bounce & Jump Rope', dur: '3 min warm-up', desc: 'Light alternate-foot boxer skip to build calf endurance and rhythm.', yt: 'boxer skip jump rope tutorial boxing' },
+  { demo: 'stretch', title: '8. Hand Wraps & Wrist Care', dur: '2 min essential', desc: 'Protect your knuckles and wrists before heavy bag power rounds.', yt: 'how to wrap hands for boxing simple tutorial' }
+];
 
 /* ================= Stance-Aware Punch System & Live Combos ================= */
 const leadSide = () => cfg.stance === 'orthodox' ? 'Left' : 'Right';
@@ -349,113 +565,109 @@ const COMBO_POOLS = {
   ]
 };
 
-/* ================= Complete 7-Day Solo Boxing Training Plan ================= */
+/* ================= 7-Day Solo Boxing Plan ================= */
 const DAYS = [
   {
     short: 'Mon', name: 'Monday', focus: 'Speed, Jab & Footwork', badge: 'SHARP SKILLS', mins: 26,
     desc: 'Build a snapping jab, clean boxing angles, and light footwork — perfect start to the week.',
     blocks: [
-      { kind: 'warm', title: 'Jump Rope / Bounce Warm-up', dur: 180, cue: 'Light on your toes! Invisible or real jump rope. Relax your shoulders and breathe.' },
-      { kind: 'warm', title: 'Dynamic Mobility & Shadow Stance', dur: 120, cue: 'Arm circles, torso twists, hip openers, and bounce in your boxing stance.' },
-      { kind: 'box', title: 'Round 1: Pure Jab & Footwork', dur: 180, rest: 45, pool: 'jab', cue: 'Step forward, back, left, right — snap your jab on every angle.' },
-      { kind: 'box', title: 'Round 2: 1-2s & Range Control', dur: 180, rest: 45, pool: 'jab', cue: 'Follow the voice callouts! Snap the 1-2 and step out immediately.' },
-      { kind: 'box', title: 'Round 3: Speed Combos & Angles', dur: 180, rest: 45, pool: 'fight', cue: 'Fast hands, pivot after every combination.' },
-      { kind: 'box', title: 'Round 4: Freestyle Footwork Shadowboxing', dur: 180, rest: 45, pool: 'jab', cue: 'Visualize an opponent. Never cross your feet.' },
-      { kind: 'cond', title: 'Boxer Core & Push-up Finisher', dur: 120, cue: '30 seconds push-ups, 30 seconds plank, 30 seconds bicycle crunches, 30 seconds fast shadow jabs!' },
-      { kind: 'cool', title: 'Cool-Down & Shoulder/Calf Stretch', dur: 120, cue: 'Deep breaths in through the nose, out through the mouth. Stretch shoulders, chest, and calves.' }
+      { kind: 'warm', demo: 'jumprope', title: 'Jump Rope / Bounce Warm-up', dur: 180, cue: 'Light on your toes! Invisible or real jump rope. Relax your shoulders and breathe.' },
+      { kind: 'warm', demo: 'stretch', title: 'Dynamic Mobility & Shadow Stance', dur: 120, cue: 'Arm circles, torso twists, hip openers, and bounce in your boxing stance.' },
+      { kind: 'box', demo: 'jab', title: 'Round 1: Pure Jab & Footwork', dur: 180, rest: 45, pool: 'jab', cue: 'Step forward, back, left, right — snap your jab on every angle.' },
+      { kind: 'box', demo: 'onetwo', title: 'Round 2: 1-2s & Range Control', dur: 180, rest: 45, pool: 'jab', cue: 'Follow the voice callouts! Snap the 1-2 and step out immediately.' },
+      { kind: 'box', demo: 'hook', title: 'Round 3: Speed Combos & Angles', dur: 180, rest: 45, pool: 'fight', cue: 'Fast hands, pivot after every combination.' },
+      { kind: 'box', demo: 'jab', title: 'Round 4: Freestyle Footwork Shadowboxing', dur: 180, rest: 45, pool: 'jab', cue: 'Visualize an opponent. Never cross your feet.' },
+      { kind: 'cond', demo: 'cond', title: 'Boxer Core & Push-up Finisher', dur: 120, cue: '30 seconds squats/push-ups, 30 seconds plank, 30 seconds crunches, 30 seconds fast shadow jabs!' },
+      { kind: 'cool', demo: 'stretch', title: 'Cool-Down & Shoulder/Calf Stretch', dur: 120, cue: 'Deep breaths in through the nose, out through the mouth. Stretch shoulders, chest, and calves.' }
     ]
   },
   {
     short: 'Tue', name: 'Tuesday', focus: 'Power Combos & Body Shots', badge: 'HEAVY WORK', mins: 29,
     desc: 'Heavy bag or power shadowboxing: hip rotation, liver hooks, uppercuts, and high-output flurries.',
     blocks: [
-      { kind: 'warm', title: 'Jump Rope & High Knees', dur: 180, cue: 'Warm up the ankles and calves. Light hops, loose wrists.' },
-      { kind: 'warm', title: 'Shoulder & Hip Activation', dur: 120, cue: 'Loosen your shoulders, rotate your hips like throwing hooks and crosses.' },
-      { kind: 'box', title: 'Round 1: Heavy 1-2-3 Foundations', dur: 180, rest: 60, pool: 'power', cue: 'Sit down on your punches! Drive from the back foot.' },
-      { kind: 'box', title: 'Round 2: Body-Head Mixing', dur: 180, rest: 60, pool: 'power', cue: 'Drop your level with your knees for body hooks, then explode upstairs!' },
-      { kind: 'box', title: 'Round 3: Inside Fighting & Uppercuts', dur: 180, rest: 60, pool: 'power', cue: 'Tight chin, tight elbows — short vicious hooks and uppercuts!' },
-      { kind: 'box', title: 'Round 4: Championship Power Combos', dur: 180, rest: 60, pool: 'fight', cue: 'Put full power into the last punch of every combo!' },
-      { kind: 'cond', title: '30/30 Shoulder Burnout', dur: 120, cue: '30 seconds non-stop straight punches at eye level, 30 seconds squat-to-uppercuts, repeat twice!' },
-      { kind: 'cool', title: 'Cool-Down & Wrist/Forearm Stretch', dur: 120, cue: 'Shake out your hands, stretch wrists, shoulders, and lower back.' }
+      { kind: 'warm', demo: 'jumprope', title: 'Jump Rope & High Knees', dur: 180, cue: 'Warm up the ankles and calves. Light hops, loose wrists.' },
+      { kind: 'warm', demo: 'stretch', title: 'Shoulder & Hip Activation', dur: 120, cue: 'Loosen your shoulders, rotate your hips like throwing hooks and crosses.' },
+      { kind: 'box', demo: 'hook', title: 'Round 1: Heavy 1-2-3 Foundations', dur: 180, rest: 60, pool: 'power', cue: 'Sit down on your punches! Drive from the back foot.' },
+      { kind: 'box', demo: 'bodyshot', title: 'Round 2: Body-Head Mixing', dur: 180, rest: 60, pool: 'power', cue: 'Drop your level with your knees for body hooks, then explode upstairs!' },
+      { kind: 'box', demo: 'uppercut', title: 'Round 3: Inside Fighting & Uppercuts', dur: 180, rest: 60, pool: 'power', cue: 'Tight chin, tight elbows — short vicious hooks and uppercuts!' },
+      { kind: 'box', demo: 'onetwo', title: 'Round 4: Championship Power Combos', dur: 180, rest: 60, pool: 'fight', cue: 'Put full power into the last punch of every combo!' },
+      { kind: 'cond', demo: 'cond', title: '30/30 Shoulder Burnout', dur: 120, cue: '30 seconds non-stop straight punches at eye level, 30 seconds squat-to-uppercuts, repeat twice!' },
+      { kind: 'cool', demo: 'stretch', title: 'Cool-Down & Wrist/Forearm Stretch', dur: 120, cue: 'Shake out your hands, stretch wrists, shoulders, and lower back.' }
     ]
   },
   {
     short: 'Wed', name: 'Wednesday', focus: 'Head Movement, Defense & Counters', badge: 'FIGHT IQ', mins: 26,
-    desc: 'Hit and don\'t get hit: slips, rolls, pull-counters, check hooks, and crisp defensive reactions.',
+    desc: 'Hit and do not get hit: slips, rolls, pull-counters, check hooks, and crisp defensive reactions.',
     blocks: [
-      { kind: 'warm', title: 'Footwork & Slip-Line Warm-up', dur: 180, cue: 'Bounce lightly, practice slipping left and right while keeping eyes locked forward.' },
-      { kind: 'box', title: 'Round 1: Pure Defense (No Punches)', dur: 180, rest: 45, pool: 'defense', cue: 'Slip, roll, parry, high guard, and step back! Imagine punches flying at your chin.' },
-      { kind: 'box', title: 'Round 2: Slip & Counter 2-3', dur: 180, rest: 45, pool: 'defense', cue: 'Every time the coach calls a slip or roll, fire your counter immediately!' },
-      { kind: 'box', title: 'Round 3: Check Hooks & Pivots', dur: 180, rest: 45, pool: 'defense', cue: 'Pivot off the center line after every combination.' },
-      { kind: 'box', title: 'Round 4: Offense + Defense Flow', dur: 180, rest: 45, pool: 'fight', cue: 'Never leave your head in the same spot after punching!' },
-      { kind: 'cond', title: 'Defensive Legs & Core (Squat Rolls)', dur: 120, cue: 'Deep bob-and-weave squats for 60 seconds, then 60 seconds Russian twists or plank!' },
-      { kind: 'cool', title: 'Neck, Hip & Back Cool-Down', dur: 120, cue: 'Gentle neck rolls, hip flexor stretch, deep recovery breathing.' }
+      { kind: 'warm', demo: 'defense', title: 'Footwork & Slip-Line Warm-up', dur: 180, cue: 'Bounce lightly, practice slipping left and right while keeping eyes locked forward.' },
+      { kind: 'box', demo: 'defense', title: 'Round 1: Pure Defense (No Punches)', dur: 180, rest: 45, pool: 'defense', cue: 'Slip, roll, parry, high guard, and step back! Imagine punches flying at your chin.' },
+      { kind: 'box', demo: 'defense', title: 'Round 2: Slip & Counter 2-3', dur: 180, rest: 45, pool: 'defense', cue: 'Every time the coach calls a slip or roll, fire your counter immediately!' },
+      { kind: 'box', demo: 'hook', title: 'Round 3: Check Hooks & Pivots', dur: 180, rest: 45, pool: 'defense', cue: 'Pivot off the center line after every combination.' },
+      { kind: 'box', demo: 'onetwo', title: 'Round 4: Offense + Defense Flow', dur: 180, rest: 45, pool: 'fight', cue: 'Never leave your head in the same spot after punching!' },
+      { kind: 'cond', demo: 'cond', title: 'Defensive Legs & Core (Squat Rolls)', dur: 120, cue: 'Deep bob-and-weave squats for 60 seconds, then 60 seconds plank or twists!' },
+      { kind: 'cool', demo: 'stretch', title: 'Neck, Hip & Back Cool-Down', dur: 120, cue: 'Gentle neck rolls, hip flexor stretch, deep recovery breathing.' }
     ]
   },
   {
     short: 'Thu', name: 'Thursday', focus: 'Active Recovery & Technical Flow', badge: 'MOBILITY', mins: 18,
     desc: 'Keep your joints healthy and technique razor-sharp at 50% intensity without overtraining.',
     blocks: [
-      { kind: 'warm', title: 'Easy March & Full-Body Mobility', dur: 180, cue: 'Ankle circles, hip circles, arm swings, thoracic twists. Zero rush.' },
-      { kind: 'box', title: 'Round 1: Slow-Motion Technique', dur: 180, rest: 45, pool: 'flow', cue: 'Half speed! Check your chin, elbows tucked, rear heel slightly lifted.' },
-      { kind: 'box', title: 'Round 2: Smooth Rhythm & Breathing', dur: 180, rest: 45, pool: 'flow', cue: 'Exhale sharply (tshh!) on every single punch. Stay relaxed and fluid.' },
-      { kind: 'box', title: 'Round 3: Balance & Footwork Flow', dur: 180, rest: 30, pool: 'flow', cue: 'Glide around the room silently. Perfect weight transfer.' },
-      { kind: 'cool', title: 'Deep Full-Body Stretch', dur: 240, cue: 'Stretch calves, hamstrings, hips, shoulders, and wrists. Hold each stretch 30 seconds.' }
+      { kind: 'warm', demo: 'stretch', title: 'Easy March & Full-Body Mobility', dur: 180, cue: 'Ankle circles, hip circles, arm swings, thoracic twists. Zero rush.' },
+      { kind: 'box', demo: 'jab', title: 'Round 1: Slow-Motion Technique', dur: 180, rest: 45, pool: 'flow', cue: 'Half speed! Check your chin, elbows tucked, rear heel slightly lifted.' },
+      { kind: 'box', demo: 'onetwo', title: 'Round 2: Smooth Rhythm & Breathing', dur: 180, rest: 45, pool: 'flow', cue: 'Exhale sharply on every single punch. Stay relaxed and fluid.' },
+      { kind: 'box', demo: 'defense', title: 'Round 3: Balance & Footwork Flow', dur: 180, rest: 30, pool: 'flow', cue: 'Glide around the room silently. Perfect weight transfer.' },
+      { kind: 'cool', demo: 'stretch', title: 'Deep Full-Body Stretch', dur: 240, cue: 'Stretch calves, hamstrings, hips, shoulders, and wrists. Hold each stretch 30 seconds.' }
     ]
   },
   {
     short: 'Fri', name: 'Friday', focus: 'HIIT Conditioning & Championship Pace', badge: 'CARDIO BURN', mins: 26,
     desc: 'Explosive boxing conditioning to build iron lungs, fast recovery, and non-stop late-round output.',
     blocks: [
-      { kind: 'warm', title: 'Jump Rope & Dynamic Warm-up', dur: 180, cue: 'Get the heart rate climbing smoothly. Loose shoulders, quick feet.' },
-      { kind: 'box', title: 'Round 1: High-Pace Combo Callouts', dur: 180, rest: 45, pool: 'hiit', cue: 'Stay busy! High work rate, snappy punches.' },
-      { kind: 'box', title: 'Round 2: All-Out Sprint Intervals', dur: 180, rest: 45, pool: 'hiit', cue: 'Explode on every callout! Keep hands up even when tired!' },
-      { kind: 'box', title: 'Round 3: Body-Shot Burnout', dur: 180, rest: 45, pool: 'power', cue: 'Dig deep to the body — bend your knees, drive the hips!' },
-      { kind: 'box', title: 'Round 4: Final Sprint Round', dur: 180, rest: 45, pool: 'hiit', cue: 'Championship minute! Leave nothing in the tank!' },
-      { kind: 'cond', title: 'Fighter Conditioning Circuit', dur: 180, cue: 'Rotate every 30 seconds: Mountain climbers, Shadowboxing sprints, Plank shoulder taps, Fast uppercuts!' },
-      { kind: 'cool', title: 'Cool-Down & Heart-Rate Recovery', dur: 120, cue: 'Walk slowly around the room, arms overhead on inhale, drop on exhale.' }
+      { kind: 'warm', demo: 'jumprope', title: 'Jump Rope & Dynamic Warm-up', dur: 180, cue: 'Get the heart rate climbing smoothly. Loose shoulders, quick feet.' },
+      { kind: 'box', demo: 'onetwo', title: 'Round 1: High-Pace Combo Callouts', dur: 180, rest: 45, pool: 'hiit', cue: 'Stay busy! High work rate, snappy punches.' },
+      { kind: 'box', demo: 'uppercut', title: 'Round 2: All-Out Sprint Intervals', dur: 180, rest: 45, pool: 'hiit', cue: 'Explode on every callout! Keep hands up even when tired!' },
+      { kind: 'box', demo: 'bodyshot', title: 'Round 3: Body-Shot Burnout', dur: 180, rest: 45, pool: 'power', cue: 'Dig deep to the body — bend your knees, drive the hips!' },
+      { kind: 'box', demo: 'onetwo', title: 'Round 4: Final Sprint Round', dur: 180, rest: 45, pool: 'hiit', cue: 'Championship minute! Leave nothing in the tank!' },
+      { kind: 'cond', demo: 'cond', title: 'Fighter Conditioning Circuit', dur: 180, cue: 'Rotate every 30 seconds: Mountain climbers, Shadowboxing sprints, Plank taps, Fast uppercuts!' },
+      { kind: 'cool', demo: 'stretch', title: 'Cool-Down & Heart-Rate Recovery', dur: 120, cue: 'Walk slowly around the room, arms overhead on inhale, drop on exhale.' }
     ]
   },
   {
     short: 'Sat', name: 'Saturday', focus: '6-Round Fight Simulation', badge: 'FIGHT NIGHT', mins: 34,
     desc: 'Your signature afternoon fight-sim: 6 full 3-minute rounds with live cornerman combo & defense callouts.',
     blocks: [
-      { kind: 'warm', title: 'Fight-Night Warm-up & Shadow Loosen', dur: 240, cue: 'Jump rope, loosen shoulders, snap light jabs, get mentally locked in.' },
-      { kind: 'box', title: 'Round 1: Establish the Jab & Distance', dur: 180, rest: 60, pool: 'jab', cue: 'Read your opponent. Own the center of the ring with your jab.' },
-      { kind: 'box', title: 'Round 2: Pressure & Power Combos', dur: 180, rest: 60, pool: 'power', cue: 'Cut off the ring and let heavy 3- and 4-punch combos go!' },
-      { kind: 'box', title: 'Round 3: Defense & Sharp Counters', dur: 180, rest: 60, pool: 'defense', cue: 'Make them miss and make them pay!' },
-      { kind: 'box', title: 'Round 4: Work the Body', dur: 180, rest: 60, pool: 'power', cue: 'Break them down with body jabs and liver hooks!' },
-      { kind: 'box', title: 'Round 5: Championship Rhythm', dur: 180, rest: 60, pool: 'fight', cue: 'Mix feints, head movement, and clean combinations!' },
-      { kind: 'box', title: 'Round 6: Final Round — Empty the Tank!', dur: 180, rest: 60, pool: 'hiit', cue: 'Last round of the fight! Hands high, nonstop grit!' },
-      { kind: 'cool', title: 'Post-Fight Cool-Down & Stretch', dur: 180, cue: 'Great fight! Deep breathing and full-body stretch.' }
+      { kind: 'warm', demo: 'jumprope', title: 'Fight-Night Warm-up & Shadow Loosen', dur: 240, cue: 'Jump rope, loosen shoulders, snap light jabs, get mentally locked in.' },
+      { kind: 'box', demo: 'jab', title: 'Round 1: Establish the Jab & Distance', dur: 180, rest: 60, pool: 'jab', cue: 'Read your opponent. Own the center of the ring with your jab.' },
+      { kind: 'box', demo: 'hook', title: 'Round 2: Pressure & Power Combos', dur: 180, rest: 60, pool: 'power', cue: 'Cut off the ring and let heavy 3- and 4-punch combos go!' },
+      { kind: 'box', demo: 'defense', title: 'Round 3: Defense & Sharp Counters', dur: 180, rest: 60, pool: 'defense', cue: 'Make them miss and make them pay!' },
+      { kind: 'box', demo: 'bodyshot', title: 'Round 4: Work the Body', dur: 180, rest: 60, pool: 'power', cue: 'Break them down with body jabs and liver hooks!' },
+      { kind: 'box', demo: 'onetwo', title: 'Round 5: Championship Rhythm', dur: 180, rest: 60, pool: 'fight', cue: 'Mix feints, head movement, and clean combinations!' },
+      { kind: 'box', demo: 'uppercut', title: 'Round 6: Final Round — Empty the Tank!', dur: 180, rest: 60, pool: 'hiit', cue: 'Last round of the fight! Hands high, nonstop grit!' },
+      { kind: 'cool', demo: 'stretch', title: 'Post-Fight Cool-Down & Stretch', dur: 180, cue: 'Great fight! Deep breathing and full-body stretch.' }
     ]
   },
   {
     short: 'Sun', name: 'Sunday', focus: 'Rest, Hand Care & Light Shadow', badge: 'RECOVERY', mins: 12,
-    desc: 'Muscles grow on rest days. Ice/stretch hands and calves, or do this optional 12-min loose shadow flow.',
+    desc: 'Muscles grow on rest days. Stretch hands and calves, or do this optional 12-min loose shadow flow.',
     blocks: [
-      { kind: 'warm', title: 'Joint Mobility & Wrist Care', dur: 180, cue: 'Gentle wrist circles, finger stretches, shoulder rolls, and ankle pumps.' },
-      { kind: 'box', title: 'Optional Light Technical Shadow', dur: 180, rest: 30, pool: 'flow', cue: 'Easy, relaxed movement. Enjoy the rhythm.' },
-      { kind: 'cool', title: 'Deep Stretch & Breathing', dur: 300, cue: 'Slow nasal breathing, stretch calves, hips, chest, and shoulders.' }
+      { kind: 'warm', demo: 'stretch', title: 'Joint Mobility & Wrist Care', dur: 180, cue: 'Gentle wrist circles, finger stretches, shoulder rolls, and ankle pumps.' },
+      { kind: 'box', demo: 'jab', title: 'Optional Light Technical Shadow', dur: 180, rest: 30, pool: 'flow', cue: 'Easy, relaxed movement. Enjoy the rhythm.' },
+      { kind: 'cool', demo: 'stretch', title: 'Deep Stretch & Breathing', dur: 300, cue: 'Slow nasal breathing, stretch calves, hips, chest, and shoulders.' }
     ]
   }
 ];
 
-/* ================= Cooler-Afternoon Scheduler & .ics Export ================= */
+/* ================= Afternoon Schedule & .ics ================= */
 function afternoonInfo() {
   const [hh, mm] = (cfg.afternoonTime || '17:30').split(':').map(Number);
-  const now = new Date();
-  const target = new Date();
+  const now = new Date(), target = new Date();
   target.setHours(hh, mm, 0, 0);
   const diffMin = Math.round((target - now) / 60000);
   const displayTime = target.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  if (diffMin <= 0 && diffMin >= -120) {
-    return { ready: true, timeStr: displayTime, status: '🔥 Cooler afternoon window is LIVE — Gloves on!' };
-  }
+  if (diffMin <= 0 && diffMin >= -120) return { ready: true, timeStr: displayTime, status: '🔥 Cooler afternoon window is LIVE — Gloves on!' };
   const next = diffMin > 0 ? target : new Date(target.getTime() + 86400000);
   const minsLeft = Math.round((next - now) / 60000);
-  const h = Math.floor(minsLeft / 60), m = minsLeft % 60;
-  return { ready: false, timeStr: displayTime, status: `Starts in ${h}h ${m}m (${diffMin > 0 ? 'Today' : 'Tomorrow'} at ${displayTime})` };
+  return { ready: false, timeStr: displayTime, status: `Starts in ${Math.floor(minsLeft / 60)}h ${minsLeft % 60}m (${diffMin > 0 ? 'Today' : 'Tomorrow'} at ${displayTime})` };
 }
 
 function downloadICS() {
@@ -466,31 +678,45 @@ function downloadICS() {
   const endH = pad((hh + (mm + 30 >= 60 ? 1 : 0)) % 24), endM = pad((mm + 30) % 60);
   const end = `${y}${mo}${d}T${endH}${endM}00`;
   const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SoloBoxingCoach//EN',
-    'BEGIN:VEVENT',
-    `UID:soloboxing-${Date.now()}@local`,
-    `DTSTART:${start}`, `DTEND:${end}`,
-    'RRULE:FREQ=DAILY',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SoloBoxingCoach//EN', 'BEGIN:VEVENT',
+    `UID:soloboxing-${Date.now()}@local`, `DTSTART:${start}`, `DTEND:${end}`, 'RRULE:FREQ=DAILY',
     'SUMMARY:🥊 Solo Boxing Training (Cooler Afternoon)',
-    'DESCRIPTION:Hands-free voice-coached solo boxing session. Put your gloves on and press Start!',
+    'DESCRIPTION:Hands-free voice-coached solo boxing session.',
     'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:10 min until afternoon boxing!', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-  a.download = 'solo-boxing-afternoon.ics';
-  a.click();
-  toast('Calendar alert downloaded! Open it to add daily afternoon reminders.');
+  a.download = 'solo-boxing-afternoon.ics'; a.click();
+  toast('Calendar alert downloaded! Open it to save daily afternoon alerts.');
 }
 
-/* ================= Navigation ================= */
-function updateStanceBtn() {
-  $('#stance-btn').textContent = cfg.stance === 'orthodox' ? 'ORTHODOX' : 'SOUTHPAW';
+/* ================= Modal for Exercise Demo ================= */
+function openDemoModal(block) {
+  const ytQuery = encodeURIComponent(`boxing ${block.title.replace(/Round \d+:\s*/i, '')} drill short`);
+  $('#modal-box').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="font-size:1.05em">${block.title}</h3>
+      <button class="btn sm" id="m-close">✕</button>
+    </div>
+    <div style="border-radius:14px;overflow:hidden;border:1px solid #3f3f46;margin-bottom:10px">${demoForBlock(block)}</div>
+    <p class="small" style="color:#e4e4e7;margin-bottom:12px">${block.cue}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm gold" id="m-hear">🔊 Hear Coach Cue</button>
+      <a class="btn sm red" href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener">🎬 Watch Real Short Videos</a>
+    </div>`;
+  $('#modal').classList.remove('hidden');
+  $('#m-close').onclick = () => $('#modal').classList.add('hidden');
+  $('#m-hear').onclick = () => { unlockAllAudio(false); ringBell(1); setTimeout(() => speak(`${block.title}. ${block.cue}`, true), 300); };
 }
+$('#modal').addEventListener('click', e => { if (e.target === $('#modal')) $('#modal').classList.add('hidden'); });
+
+/* ================= Navigation ================= */
+function updateStanceBtn() { $('#stance-btn').textContent = cfg.stance === 'orthodox' ? 'ORTHODOX' : 'SOUTHPAW'; }
 $('#stance-btn').addEventListener('click', () => {
   cfg.stance = cfg.stance === 'orthodox' ? 'southpaw' : 'orthodox';
   saveCfg(); updateStanceBtn();
-  toast(`Stance switched to ${cfg.stance.toUpperCase()} (${leadSide()} lead)`);
+  toast(`Stance: ${cfg.stance.toUpperCase()} (${leadSide()} lead)`);
   if ($('#view-guide').classList.contains('active')) renderGuide();
 });
 
@@ -507,25 +733,20 @@ $('#tabbar').addEventListener('click', e => { const b = e.target.closest('[data-
 
 /* ================= View 1: 7-Day Plan ================= */
 function weekCompletedDays() {
-  const now = new Date();
-  const mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(now.getDate() - todayDow());
+  const now = new Date(), mon = new Date(now);
+  mon.setHours(0, 0, 0, 0); mon.setDate(now.getDate() - todayDow());
   const set = new Set();
-  logs.forEach(l => {
-    const ld = new Date(l.date + 'T12:00:00');
-    if (ld >= mon && l.dayIdx != null) set.add(l.dayIdx);
-  });
+  logs.forEach(l => { if (new Date(l.date + 'T12:00:00') >= mon && l.dayIdx != null) set.add(l.dayIdx); });
   return set;
 }
 
 function renderPlan() {
-  const day = DAYS[selectedDay];
-  const isToday = selectedDay === todayDow();
-  const doneSet = weekCompletedDays();
-  const af = afternoonInfo();
+  const day = DAYS[selectedDay], isToday = selectedDay === todayDow();
+  const doneSet = weekCompletedDays(), af = afternoonInfo();
   const totalRounds = logs.reduce((a, l) => a + (l.rounds || 0), 0);
   const totalMins = logs.reduce((a, l) => a + (l.mins || 0), 0);
 
-  let html = `
+  $('#view-plan').innerHTML = `
   <div class="cool-card ${af.ready ? 'ready' : ''}">
     <div class="cool-top">
       <span class="small" style="font-weight:800;letter-spacing:.04em">🌤️ COOLER AFTERNOON SCHEDULE</span>
@@ -533,15 +754,16 @@ function renderPlan() {
     </div>
     <div class="cool-cd" id="cool-cd">${af.status}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-      <button class="btn sm" id="btn-ics">📅 Add Daily Alert to Calendar</button>
-      <button class="btn sm" id="btn-chgtime">⏰ Change Time</button>
+      <button class="btn sm gold" id="btn-test-sound">🔊 Test Bell & Voice</button>
+      <button class="btn sm" id="btn-ics">📅 Daily Calendar Alert</button>
+      <button class="btn sm" id="btn-chgtime">⏰ Time</button>
     </div>
   </div>
 
   <div class="stats3">
-    <div class="st"><b>${logs.length}</b><small>Workouts Done</small></div>
-    <div class="st"><b>${totalRounds}</b><small>Rounds Boxed</small></div>
-    <div class="st"><b>${totalMins}m</b><small>Training Time</small></div>
+    <div class="st"><b>${logs.length}</b><small>Workouts</small></div>
+    <div class="st"><b>${totalRounds}</b><small>Rounds</small></div>
+    <div class="st"><b>${totalMins}m</b><small>Active Time</small></div>
   </div>
 
   <div class="week-strip">
@@ -554,35 +776,39 @@ function renderPlan() {
     <p class="small muted" style="margin-top:6px">${day.desc}</p>
     <div class="meta-row">
       <span class="pill gold">⏱️ ~${day.mins} min</span>
-      <span class="pill">🧤 ${cfg.glovesPrep}s Gloves-On Prep</span>
-      <span class="pill green">🔊 100% Hands-Free Voice</span>
+      <span class="pill">🧤 ${cfg.glovesPrep}s Gloves-On</span>
+      <span class="pill green">🔊 Loud Bell + Voice</span>
     </div>
     <button class="btn red big" id="start-day">🥊 START HANDS-FREE WORKOUT</button>
   </div>
 
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <b>Workout Breakdown (${day.blocks.length} segments)</b>
-      <small class="muted">Zero screen touches needed</small>
+      <b>Workout & Animated Demos (${day.blocks.length})</b>
+      <small class="muted">Tap any drill to watch</small>
     </div>
-    ${day.blocks.map(b => `<div class="block-row">
-      <span class="b-dot ${b.kind}"></span>
-      <div style="flex:1"><b>${b.title}</b><div class="small muted">${b.cue}</div></div>
-      <span class="pill">${fmtClock(b.dur)}${b.rest ? ` + ${b.rest}s` : ''}</span>
+    ${day.blocks.map((b, bi) => `<div class="block-row" data-bidx="${bi}">
+      <div class="b-thumb">${demoForBlock(b)}</div>
+      <div style="flex:1;min-width:0"><b>${b.title}</b><div class="small muted">${b.cue}</div></div>
+      <span class="pill">${fmtClock(b.dur)}${b.rest ? `+${b.rest}s` : ''}</span>
     </div>`).join('')}
   </div>`;
-
-  $('#view-plan').innerHTML = html;
 }
 $('#view-plan').addEventListener('click', e => {
-  const d = e.target.closest('[data-day]');
-  if (d) { selectedDay = +d.dataset.day; return renderPlan(); }
+  const d = e.target.closest('[data-day]'); if (d) { selectedDay = +d.dataset.day; return renderPlan(); }
+  if (e.target.closest('#btn-test-sound')) {
+    unlockAllAudio(true);
+    ringBell(1);
+    toast('Sound unlocked! Turn up media volume if quiet.');
+    return;
+  }
   if (e.target.closest('#btn-ics')) return downloadICS();
   if (e.target.closest('#btn-chgtime')) return showView('settings');
-  if (e.target.closest('#start-day')) startDayWorkout(selectedDay);
+  if (e.target.closest('#start-day')) return startDayWorkout(selectedDay);
+  const br = e.target.closest('[data-bidx]');
+  if (br) openDemoModal(DAYS[selectedDay].blocks[+br.dataset.bidx]);
 });
 
-// Keep afternoon countdown ticking every 30s
 setInterval(() => {
   const el = $('#cool-cd');
   if (el && $('#view-plan').classList.contains('active')) el.textContent = afternoonInfo().status;
@@ -594,8 +820,8 @@ function renderTimerSetup() {
   $('#view-timer').innerHTML = `
   <div class="card">
     <h2 style="margin-bottom:4px">⏱️ Pro Boxing Round Timer (Hands-Free)</h2>
-    <p class="small muted" style="margin-bottom:12px">Put your gloves on, hear the real boxing bell, 10-second clapper, and optional live combo callouts without touching your phone.</p>
-    <div class="set-row"><div><b>Rounds</b><small>Number of active boxing rounds</small></div>
+    <p class="small muted" style="margin-bottom:12px">Works on iPhone even with Silent Switch ON — real WAV boxing bell, 10s clapper, live animated boxer, and loud voice coach.</p>
+    <div class="set-row"><div><b>Rounds</b><small>Active boxing rounds</small></div>
       <select data-fcfg="freeRounds">${opt([3, 4, 5, 6, 8, 10, 12], cfg.freeRounds, v => `${v} rounds`)}</select>
     </div>
     <div class="set-row"><div><b>Round Length</b><small>Amateur 2m or Pro 3m</small></div>
@@ -604,7 +830,7 @@ function renderTimerSetup() {
     <div class="set-row"><div><b>Rest Between Rounds</b><small>Recovery between bells</small></div>
       <select data-fcfg="freeRest">${opt([30, 45, 60], cfg.freeRest, v => `${v}s`)}</select>
     </div>
-    <div class="set-row"><div><b>Live Voice Combo Callouts</b><small>Coach calls punches & defense during rounds</small></div>
+    <div class="set-row"><div><b>Live Voice Combo Callouts</b><small>Coach calls punches & defense aloud</small></div>
       <select data-fcfg="freeStyle">
         <option value="none" ${cfg.freeStyle === 'none' ? 'selected' : ''}>Bell Only (No Callouts)</option>
         <option value="jab" ${cfg.freeStyle === 'jab' ? 'selected' : ''}>Jab & Speed Combos</option>
@@ -617,11 +843,11 @@ function renderTimerSetup() {
     <button class="btn red big" id="start-free" style="margin-top:14px">🔔 START FREESTYLE ROUNDS</button>
   </div>
   <div class="card">
-    <b>Sound Check (Test Before Gloves On)</b>
+    <b>🔊 Sound Check (Tap Before Putting Gloves On)</b>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-      <button class="btn sm" id="tst-bell">🔔 Test Ring Bell</button>
-      <button class="btn sm" id="tst-clap">👏 Test 10s Clapper</button>
-      <button class="btn sm" id="tst-voice">🔊 Test Coach Voice</button>
+      <button class="btn sm gold" id="tst-bell">🔔 Ring Bell</button>
+      <button class="btn sm" id="tst-clap">👏 10s Clapper</button>
+      <button class="btn sm" id="tst-voice">🗣️ Coach Voice</button>
     </div>
   </div>`;
 }
@@ -632,20 +858,38 @@ $('#view-timer').addEventListener('change', e => {
   saveCfg(); toast('Saved');
 });
 $('#view-timer').addEventListener('click', e => {
-  if (e.target.closest('#tst-bell')) { unlockAudio(); ringBell(3); }
-  if (e.target.closest('#tst-clap')) { unlockAudio(); clapper(); }
-  if (e.target.closest('#tst-voice')) { unlockAudio(); speak('Hands up! Chin down! One, two, slip, three!'); }
+  if (e.target.closest('#tst-bell')) { unlockAllAudio(false); ringBell(3); }
+  if (e.target.closest('#tst-clap')) { unlockAllAudio(false); clapper(); }
+  if (e.target.closest('#tst-voice')) { unlockAllAudio(false); speak('Hands up! Chin down! One, two, slip, three!', true); }
   if (e.target.closest('#start-free')) startFreestyle();
 });
 
-/* ================= View 3: Punch Numbers & Combo Guide ================= */
+/* ================= View 3: Short Video Demos & Punch Guide ================= */
 function renderGuide() {
   const punches = punchesList();
   $('#view-guide').innerHTML = `
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div><b>🥊 Boxing Number System (${cfg.stance.toUpperCase()})</b><div class="small muted">Tap any card to hear how the coach calls it</div></div>
+    <h2 style="margin-bottom:4px">🎬 Short Boxing Technique Videos & Demos</h2>
+    <p class="small muted">Built-in looping animations work offline. Tap <b>Watch Short</b> for real coach video clips on YouTube.</p>
+    <div class="vid-grid">
+      ${VIDEO_DRILLS.map((v, i) => `<div class="vid-card">
+        ${BOX_DEMOS[v.demo]()}
+        <div class="vid-info">
+          <div>
+            <b>${v.title}</b> <span class="pill gold" style="font-size:.7em;padding:2px 7px">${v.dur}</span>
+            <div class="small muted" style="margin-top:4px">${v.desc}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn sm" data-vhear="${i}">🔊 Cue</button>
+            <a class="btn sm red" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.yt)}" target="_blank" rel="noopener">▶ Watch Short</a>
+          </div>
+        </div>
+      </div>`).join('')}
     </div>
+  </div>
+  <div class="card">
+    <b>🥊 Boxing Number System (${cfg.stance.toUpperCase()})</b>
+    <div class="small muted">Tap any punch to hear how the coach calls it</div>
     <div class="punch-grid">
       ${punches.map(p => `<button class="p-card" data-hear="${p.num === 'b' ? 'Body shot! Drop your level!' : p.num === 'D' ? 'Slip, roll, pivot!' : `${p.num}! ${p.name}!`}">
         <span class="p-num">${p.num}</span>
@@ -653,20 +897,13 @@ function renderGuide() {
         <small>${p.desc}</small>
       </button>`).join('')}
     </div>
-  </div>
-  <div class="card">
-    <b>🔥 Essential Solo Boxing Habits</b>
-    <ul class="small" style="padding-left:18px;margin:8px 0 0;color:#e4e4e7">
-      <li style="margin-bottom:5px"><b>Wrap your wrists & warm up ankles:</b> Always wrap hands before heavy bag rounds and stay light on the balls of your feet.</li>
-      <li style="margin-bottom:5px"><b>Exhale on every punch:</b> Sharp "tshh!" breath tightens your core and prevents gassing out.</li>
-      <li style="margin-bottom:5px"><b>Non-punching hand stays glued to your cheek:</b> Never drop your guard while throwing a hook or cross.</li>
-      <li><b>Move your head after every combo:</b> Never stand still admiring your work — slip, roll, or pivot out!</li>
-    </ul>
   </div>`;
 }
 $('#view-guide').addEventListener('click', e => {
   const h = e.target.closest('[data-hear]');
-  if (h) { unlockAudio(); speak(h.dataset.hear, true); }
+  if (h) { unlockAllAudio(false); speak(h.dataset.hear, true); }
+  const vh = e.target.closest('[data-vhear]');
+  if (vh) { const v = VIDEO_DRILLS[+vh.dataset.vhear]; unlockAllAudio(false); speak(`${v.title}. ${v.desc}`, true); }
 });
 
 /* ================= View 4: Coach Settings ================= */
@@ -678,7 +915,7 @@ function renderSettings() {
     <div class="set-row"><div><b>Cooler Afternoon Training Time</b><small>Daily afternoon schedule countdown & calendar alert</small></div>
       <input type="time" data-scfg="afternoonTime" value="${cfg.afternoonTime}">
     </div>
-    <div class="set-row"><div><b>Gloves-On Get Ready Time</b><small>Countdown after pressing Start so you can put gloves on</small></div>
+    <div class="set-row"><div><b>Gloves-On Get Ready Time</b><small>Countdown after pressing Start to put gloves on</small></div>
       <select data-scfg="glovesPrep">
         <option value="10" ${cfg.glovesPrep === 10 ? 'selected' : ''}>10 seconds</option>
         <option value="15" ${cfg.glovesPrep === 15 ? 'selected' : ''}>15 seconds</option>
@@ -694,12 +931,12 @@ function renderSettings() {
       </select>
     </div>
     <div class="set-row"><div><b>Voice Coach Loud Callouts</b><small>Speaks every exercise, combo, rest & countdown</small></div>${sw('voice')}</div>
-    <div class="set-row"><div><b>Boxing Ring Bell & 10s Clapper</b><small>Authentic bell & wooden clapper audio</small></div>${sw('bell')}</div>
+    <div class="set-row"><div><b>Boxing Ring Bell & 10s Clapper</b><small>Real WAV audio (works even on iPhone Silent Mode)</small></div>${sw('bell')}</div>
     <div class="set-row"><div><b>Keep Screen On (Wake Lock)</b><small>Prevents phone locking while gloves are on</small></div>${sw('wake')}</div>
     <div class="set-row"><div><b>Hands-Free Voice Commands (Beta)</b><small>Say "Pause", "Resume", or "Next" while gloves are on</small></div>${sw('voiceCmd')}</div>
   </div>
   <div class="card">
-    <div class="set-row"><div><b>Download Afternoon Calendar Reminder</b><small>Adds a daily recurring alert at ${cfg.afternoonTime}</small></div><button class="btn sm gold" id="set-ics">📅 .ics</button></div>
+    <div class="set-row"><div><b>Download Afternoon Calendar Reminder</b><small>Daily recurring alert at ${cfg.afternoonTime}</small></div><button class="btn sm gold" id="set-ics">📅 .ics</button></div>
     <div class="set-row"><div><b>Reset Training History</b><small>Clears completed workout logs on this device</small></div><button class="btn sm" id="set-reset" style="color:#fca5a5">Reset</button></div>
   </div>`;
 }
@@ -711,23 +948,21 @@ $('#view-settings').addEventListener('change', e => {
 });
 $('#view-settings').addEventListener('click', e => {
   if (e.target.closest('#set-ics')) downloadICS();
-  if (e.target.closest('#set-reset') && confirm('Clear all saved workout history?')) {
-    logs = []; saveLogs(); toast('History cleared');
-  }
+  if (e.target.closest('#set-reset') && confirm('Clear all saved workout history?')) { logs = []; saveLogs(); toast('History cleared'); }
 });
 
 /* ================= HANDS-FREE WORKOUT ENGINE ================= */
 function buildStepsFromBlocks(blocks) {
   const steps = [];
-  steps.push({ kind: 'prep', title: 'Put Your Gloves On!', dur: cfg.glovesPrep, cue: `Get in your ${cfg.stance} stance. Hands up, chin down!`, nextTitle: blocks[0].title });
+  steps.push({ kind: 'prep', demo: 'jumprope', title: 'Put Your Gloves On!', dur: cfg.glovesPrep, cue: `Get in your ${cfg.stance} stance. Hands up, chin down!`, nextTitle: blocks[0].title });
   blocks.forEach((b, idx) => {
     const nextB = blocks[idx + 1];
     steps.push({
-      kind: b.kind, title: b.title, dur: b.dur, pool: b.pool || null, cue: b.cue,
+      kind: b.kind, demo: b.demo, title: b.title, dur: b.dur, pool: b.pool || null, cue: b.cue,
       nextTitle: b.rest ? 'Rest & Breathe' : (nextB ? nextB.title : 'Finish')
     });
     if (b.rest && nextB) {
-      steps.push({ kind: 'rest', title: 'Rest & Recover', dur: b.rest, cue: `Shake your arms out. Deep breaths! Next up: ${nextB.title}`, nextTitle: nextB.title });
+      steps.push({ kind: 'rest', demo: 'stretch', title: 'Rest & Recover', dur: b.rest, cue: `Shake your arms out. Deep breaths! Next up: ${nextB.title}`, nextTitle: nextB.title });
     }
   });
   return steps;
@@ -735,17 +970,15 @@ function buildStepsFromBlocks(blocks) {
 
 function startDayWorkout(dayIdx) {
   const day = DAYS[dayIdx];
-  const steps = buildStepsFromBlocks(day.blocks);
-  const rounds = day.blocks.filter(b => b.kind === 'box').length;
-  launchPlayer({ title: `${day.name}: ${day.focus}`, dayIdx, rounds, steps });
+  launchPlayer({ title: `${day.name}: ${day.focus}`, dayIdx, rounds: day.blocks.filter(b => b.kind === 'box').length, steps: buildStepsFromBlocks(day.blocks) });
 }
 
 function startFreestyle() {
   const blocks = [];
   for (let r = 1; r <= cfg.freeRounds; r++) {
     blocks.push({
-      kind: 'box', title: `Round ${r} of ${cfg.freeRounds}`, dur: cfg.freeWork,
-      rest: r < cfg.freeRounds ? cfg.freeRest : 0,
+      kind: 'box', demo: cfg.freeStyle === 'defense' ? 'defense' : cfg.freeStyle === 'power' ? 'hook' : 'onetwo',
+      title: `Round ${r} of ${cfg.freeRounds}`, dur: cfg.freeWork, rest: r < cfg.freeRounds ? cfg.freeRest : 0,
       pool: cfg.freeStyle === 'none' ? null : cfg.freeStyle,
       cue: cfg.freeStyle === 'none' ? 'Work your own combinations and defense!' : 'React immediately to every callout!'
     });
@@ -753,7 +986,6 @@ function startFreestyle() {
   launchPlayer({ title: `Freestyle Boxing (${cfg.freeRounds} Rounds)`, dayIdx: null, rounds: cfg.freeRounds, steps: buildStepsFromBlocks(blocks) });
 }
 
-// Optional Hands-Free Voice Commands ("pause", "resume", "next")
 let vr = null;
 function startVoiceCommands() {
   if (!cfg.voiceCmd) return;
@@ -775,7 +1007,8 @@ function startVoiceCommands() {
 function stopVoiceCommands() { try { vr && vr.stop(); } catch (e) {} vr = null; }
 
 function launchPlayer({ title, dayIdx, rounds, steps }) {
-  unlockAudio();
+  // CRITICAL: unlock both WAV <audio> and speechSynthesis synchronously inside the Start tap!
+  unlockAllAudio(false);
   keepAwake();
   const totalDur = steps.reduce((a, s) => a + s.dur, 0);
   const cum = []; let acc = 0; steps.forEach(s => { cum.push(acc); acc += s.dur; });
@@ -786,11 +1019,11 @@ function launchPlayer({ title, dayIdx, rounds, steps }) {
   };
   $('#player').classList.remove('hidden');
   document.body.classList.add('noscroll');
-  enterStep();
+  enterStep(true);
   startVoiceCommands();
 }
 
-function enterStep() {
+function enterStep(fromGesture = false) {
   if (!P) return;
   if (P.i >= P.steps.length) return finishPlayer();
   const st = P.steps[P.i];
@@ -798,16 +1031,16 @@ function enterStep() {
   P.nextCallAt = st.pool ? 3.5 : 99999;
 
   if (st.kind === 'prep') {
-    beep(660, 0.14);
-    speak(`Put your gloves on! You have ${st.dur} seconds. First up: ${st.nextTitle}.`, true);
+    beep(true);
+    speak(`Put your gloves on! You have ${st.dur} seconds. First up: ${st.nextTitle}.`, !fromGesture);
   } else if (st.kind === 'box') {
     ringBell(1);
-    setTimeout(() => { if (P && !P.finished) speak(`${st.title}! ${st.cue}`, true); }, 350);
+    setTimeout(() => { if (P && !P.finished) speak(`${st.title}! ${st.cue}`, true); }, 380);
   } else if (st.kind === 'rest') {
     ringBell(3);
-    setTimeout(() => { if (P && !P.finished) speak(`Time! Rest for ${st.dur} seconds. Shake out your arms. Next up: ${st.nextTitle}.`, true); }, 650);
+    setTimeout(() => { if (P && !P.finished) speak(`Time! Rest for ${st.dur} seconds. Shake out your arms. Next up: ${st.nextTitle}.`, true); }, 700);
   } else {
-    beep(880, 0.18);
+    beep(true);
     speak(`${st.title}! ${st.cue}`, true);
   }
   renderPlayer();
@@ -822,9 +1055,10 @@ function triggerCombo(st) {
   }
   P.curCombo = pick;
   speak(pick.say, true);
-  const cb = $('#pl-combo-big'), cs = $('#pl-combo-sub');
+  const cb = $('#pl-combo-big'), cs = $('#pl-combo-sub'), dm = $('#pl-demo');
   if (cb) cb.textContent = pick.show;
   if (cs) cs.textContent = pick.sub;
+  if (dm) dm.innerHTML = demoForBlock(st, pick.show);
 }
 
 function renderPlayer() {
@@ -837,7 +1071,6 @@ function renderPlayer() {
   pl.className = 'player ' + stCls;
   const pct = (100 * (P.cum[P.i] + Math.min(P.elapsed, st.dur)) / P.totalDur).toFixed(1);
   const badgeTxt = isTenWarn ? '🔥 10 SECONDS — EMPTY THE TANK!' : ({ prep: '🧤 PUT GLOVES ON', box: '🥊 ACTIVE ROUND', rest: '💧 REST & BREATHE', warm: '🔥 WARM-UP', cond: '💪 CONDITIONING', cool: '🧘 COOL-DOWN' }[st.kind] || 'WORK');
-
   const stageMain = P.curCombo ? P.curCombo.show : (st.kind === 'box' ? 'HANDS UP · STAY SHARP' : st.kind === 'rest' ? 'BREATHE DEEP' : st.kind === 'prep' ? 'GLOVES ON!' : 'KEEP MOVING');
   const stageSub = P.curCombo ? P.curCombo.sub : st.cue;
 
@@ -845,11 +1078,12 @@ function renderPlayer() {
     <div class="pl-top">
       <span class="small" style="font-weight:800;white-space:nowrap">${P.i + 1}/${P.steps.length}</span>
       <div class="pl-bar"><i id="pl-bar" style="width:${pct}%"></i></div>
-      <span class="small" style="opacity:.8">${cfg.voice ? '🔊' : '🔇'}</span>
+      <button class="btn sm" data-pact="belltest" style="padding:4px 9px">🔔</button>
     </div>
     <div class="pl-center">
       <span class="pl-badge" id="pl-badge">${badgeTxt}</span>
       <div class="pl-title">${st.title}</div>
+      <div class="pl-demo" id="pl-demo">${demoForBlock(st, P.curCombo ? P.curCombo.show : '')}</div>
       <div class="pl-clock" id="pl-clock">${fmtClock(remain)}</div>
       <div class="combo-stage">
         <div class="combo-big" id="pl-combo-big">${stageMain}</div>
@@ -873,41 +1107,34 @@ function updatePlayerTick() {
   const st = P.steps[P.i];
   const remain = Math.max(0, st.dur - P.elapsed);
 
-  // Live combo callouts during active boxing rounds (stop calling 5s before bell so 10s warning is clear)
   if (st.pool && P.elapsed >= P.nextCallAt && remain > 11) {
     triggerCombo(st);
     P.nextCallAt = P.elapsed + cfg.calloutPace + (Math.random() * 1.2 - 0.4);
   }
-  // Halfway encouragement on 2+ min active rounds
   if (st.kind === 'box' && st.dur >= 120 && !P.warnedHalf && P.elapsed >= st.dur / 2) {
     P.warnedHalf = true;
     speak('Halfway through the round! Keep your guard up!', false);
   }
-  // 10-second wooden clapper warning
   if (st.kind === 'box' && st.dur >= 30 && !P.warned10 && remain <= 10 && remain > 8) {
     P.warned10 = true;
     clapper();
-    setTimeout(() => { if (P && !P.finished) speak('Ten seconds! Empty the tank!', true); }, 420);
+    setTimeout(() => { if (P && !P.finished) speak('Ten seconds! Empty the tank!', true); }, 450);
     renderPlayer();
   }
-  // 3-2-1 countdown beeps on prep or rest
   const ceilR = Math.ceil(remain);
   if ((st.kind === 'prep' || st.kind === 'rest') && ceilR <= 3 && ceilR >= 1 && P.lastBeep !== ceilR) {
     P.lastBeep = ceilR;
-    beep(ceilR === 1 ? 880 : 620, 0.1);
+    beep(ceilR === 1);
   }
 
-  if (P.elapsed >= st.dur) {
-    P.i++;
-    return enterStep();
-  }
+  if (P.elapsed >= st.dur) { P.i++; return enterStep(); }
   const clk = $('#pl-clock'); if (clk) clk.textContent = fmtClock(remain);
   const bar = $('#pl-bar'); if (bar) bar.style.width = (100 * (P.cum[P.i] + P.elapsed) / P.totalDur).toFixed(1) + '%';
 }
 setInterval(updatePlayerTick, 100);
 
 function pausePlayer() { if (!P) return; P.running = false; renderPlayer(); }
-function resumePlayer() { if (!P) return; unlockAudio(); P.running = true; P.lastTick = performance.now(); keepAwake(); renderPlayer(); }
+function resumePlayer() { if (!P) return; unlockAllAudio(false); P.running = true; P.lastTick = performance.now(); keepAwake(); renderPlayer(); }
 function goStep(idx) { if (!P) return; P.i = Math.max(0, idx); enterStep(); }
 function closePlayer() {
   P = null; releaseAwake(); stopVoiceCommands();
@@ -920,7 +1147,7 @@ function closePlayer() {
 function finishPlayer() {
   P.finished = true; P.running = false; releaseAwake(); stopVoiceCommands();
   ringBell(3);
-  setTimeout(() => speak('Workout complete! Great job champ! Take your gloves off and hydrate.', true), 700);
+  setTimeout(() => speak('Workout complete! Great job champ! Take your gloves off and hydrate.', true), 750);
   const mins = Math.max(1, Math.round(P.activeSec / 60));
   logs.push({ id: Date.now(), date: todayKey(), dayIdx: P.dayIdx, title: P.title, rounds: P.rounds, mins });
   saveLogs();
@@ -945,7 +1172,8 @@ $('#player').addEventListener('click', e => {
   const a = e.target.closest('[data-pact]'); if (!a || !P) return;
   const act = a.dataset.pact;
   if (act === 'toggle') P.running ? pausePlayer() : resumePlayer();
-  else if (act === 'next') goStep(P.i + 1);
+  else if (act === 'next') { unlockAllAudio(false); goStep(P.i + 1); }
+  else if (act === 'belltest') { unlockAllAudio(false); ringBell(1); speak('Sound is on!', true); }
   else if (act === 'stop') { if (confirm('End this boxing session now?')) closePlayer(); }
   else if (act === 'close') closePlayer();
 });
